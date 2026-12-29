@@ -63,7 +63,7 @@ Berdasarkan `resources/views/components/layouts/app.blade.php` dan `routes/web.p
 ## 4. UI Sisi User (Pengunjung & Pengguna Terverifikasi)
 
 ### A. Landing Page (`resources/views/landing.blade.php`)
-1. **Hero Section:** Headline, deskripsi singkat 4 bank utama Indonesia, tombol CTA `Jelajahi Dashboard` & `Pelajari proyek`, serta **Widget Ilustrasi Interaktif (Alpine + SVG)** dengan 4 tombol (`BBCA · 42 hari`, `BBRI · 42 hari`, `BMRI · 42 hari`, `BBNI · 126 hari`) yang mengubah lebar `<rect>` jendela lookback secara dinamis.
+1. **Hero Section:** Headline, deskripsi singkat 4 bank utama Indonesia, tombol CTA `Jelajahi Dashboard` & `Pelajari proyek`, serta **Widget Ilustrasi Interaktif (Alpine + SVG)** dengan 4 tombol (`BBCA · 42 hari`, `BBRI · 126 hari`, `BMRI · 63 hari`, `BBNI · 63 hari`) yang mengubah lebar `<rect>` jendela lookback secara dinamis.
 2. **Tentang Proyek (`#tentang`):** 3 kartu informasi (*Base model dari Google Colab*, *Arsitektur microservice*, *Lookback terbaik per emiten*).
 3. **Saham yang Didukung (`#saham`):** Grid 4 kolom (`BBCA`, `BBRI`, `BMRI`, `BBNI`) dengan logo bank, badge ticker, nama PT, dan link langsung ke `/dashboard/{ticker}`.
 4. **Fitur (`#fitur`):** Section dark navy (`bg-ink text-white`) dengan 4 kartu transparansi evaluasi dan fitur dashboard.
@@ -74,7 +74,7 @@ Berdasarkan `resources/views/components/layouts/app.blade.php` dan `routes/web.p
 - **`verify-account.blade.php`:** Input OTP 6 digit (`tracking-[0.5em] text-center text-xl`, `inputmode="numeric"`), tombol `Verifikasi`, form `Kirim ulang kode`, dan tombol `Keluar`.
 
 ### C. Dashboard Prediksi (`resources/views/livewire/stock-prediction.blade.php`)
-Terhubung ke komponen Livewire `App\Livewire\StockPrediction`. Hanya menampilkan **4 emiten bank** (`BBCA`, `BBNI`, `BBRI`, `BMRI`) dengan lookback terbaik otomatis per emiten (`BBCA/BBRI/BMRI: 42 hari`, `BBNI: 126 hari`).
+Terhubung ke komponen Livewire `App\Livewire\StockPrediction`. Hanya menampilkan **4 emiten bank** (`BBCA`, `BBNI`, `BBRI`, `BMRI`) dengan lookback terbaik otomatis per emiten (`BBCA: 42 hari`, `BBRI: 126 hari`, `BMRI/BBNI: 63 hari`).
 
 #### Alur State & Event Browser (Wajib Dipahami AI Saat Mengedit Dashboard)
 1. **Initial Load (`wire:init="init"`):** Sebelum `init()` selesai (`$ready === false`), UI merender skeleton untuk dropdown, 4 kartu bank, header, grafik, panel proyeksi, dan metrik.
@@ -89,13 +89,13 @@ Terhubung ke komponen Livewire `App\Livewire\StockPrediction`. Hanya menampilkan
 1. **Dropdown Pencarian Emiten (Alpine.js):** Input teks real-time yang memfilter 4 emiten berdasarkan kode atau nama bank, menampilkan logo tiap bank dan pill `Aktif`.
 2. **Grid 4 Kartu Emiten:** 4 kartu (`sm:grid-cols-2 lg:grid-cols-4`) berisi logo bank, pill `Aktif` (hijau) / `Pilih` (abu-abu), ticker, dan nama bank. Kartu aktif memakai `border-harbor bg-mist ring-2 ring-harbor/20`.
 3. **Header Saham Terpilih & Ekspor:** Logo besar + `TICKER — Nama Bank`, badge `Model aktif: lookback X hari perdagangan`, serta 2 tombol ghost: **Unduh CSV** dan **Unduh PDF**. *(Jika model general/transfer, tampil banner peringatan amber di bawahnya).*
-4. **Grafik Utama LSTM (`wire:ignore`, tinggi `420px`):**
+4. **Grafik Utama LSTM (`wire:ignore`, tinggi `420px`; tepat di atasnya kartu Slider Horizon):**
    - 3 seri: `Harga aktual` (`#051336`, solid), `Prediksi LSTM` (`#0066CC`, solid), dan `Proyeksi ke depan` (`#00C853`, putus-putus `dashArray: 6`).
    - Anotasi garis vertikal `Final holdout` (`#0066CC`).
    - Custom HTML tooltip menampilkan Harga aktual, Prediksi LSTM, Proyeksi ke depan, serta **Selisih (Rp)** dan **Akurasi (%)** ($100\% - \text{APE}$).
    - Fallback pesan kosong jika belum ada data harga.
-5. **Panel Prediksi Hari Bursa ke Depan (Slider Horizon 1–20 Hari):**
-   - Range slider `min="1" max="20"` (`wire:model.live.debounce.250ms="horizon"`), otomatis *disabled* selama `!$forecastReady`.
+5. **Panel Prediksi Hari Bursa ke Depan (Slider Horizon 1–30 Hari):**
+   - Range slider di atas grafik utama, `min="1" max="30"` (`wire:model.live.debounce.250ms="horizon"`), otomatis *disabled* selama `!$forecastReady`.
    - **4 Kartu Ringkasan** (`grid-cols-2 lg:grid-cols-4`):
      1. *Prediksi hari ke-N* (tanggal & harga Rp)
      2. *Penutupan aktual terakhir* (tanggal & harga Rp)

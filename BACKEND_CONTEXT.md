@@ -67,7 +67,7 @@ Dibuat oleh `2026_11_13_000002_create_stocks_table.php` dan diisi melalui `Datab
 | `ticker` (`unique`, varchar 10) | `BBCA`, `BBRI`, `BMRI`, `BBNI` |
 | `name` | Nama lengkap emiten (mis. `PT Bank Central Asia Tbk`) |
 | `sector` | Default `'Perbankan'` |
-| `data_start_date`, `data_end_date`, `total_observations` | Metadata rentang observasi master (`2021-11-10` s.d. `2026-11-06`, `1198` observasi) |
+| `data_start_date`, `data_end_date`, `total_observations` | Metadata rentang observasi master (`2021-11-10` s.d. `2026-12-28`, `1232` observasi) |
 
 Method `Stock::logoPath()` memetakan masing-masing kode ticker ke aset logo pada `public/images/banks/{bbca,bbri,bmri,bbni}.png`.
 
@@ -140,8 +140,8 @@ Komponen Livewire ini menjadi pengendali utama halaman `/dashboard/{ticker?}`:
      - Dipanggil otomatis oleh frontend setelah grafik ApexCharts selesai dirender.
      - Mengubah `$forecastReady = true` dan men-dispatch event `forecast-updated` berisi titik sambungan dari harga aktual terakhir hingga proyeksi hari ke-$N$.
 3. **Kontrol Slider Horizon (`updatedHorizon()`):**
-   - Properti `$horizon` (default `1`) dibatasi pada rentang `1..20` (`MAX_HORIZON = 20`).
-   - Computed property `forecast()` selalu meminta `MAX_HORIZON` (20 hari) ke `PredictionService::nextDay()`, lalu memotong array sesuai nilai slider (`array_slice($all['forecasts'], 0, $this->horizon)`).
+   - Properti `$horizon` (default `7`) dibatasi pada rentang `1..30` (`MAX_HORIZON = 30`).
+   - Computed property `forecast()` selalu meminta `MAX_HORIZON` (30 hari) ke `PredictionService::nextDay()`, lalu memotong array sesuai nilai slider (`array_slice($all['forecasts'], 0, $this->horizon)`).
    - Menghitung harga target hari ke-$N$ (`$target`), selisih nominal terhadap penutupan aktual terakhir (`$delta = predicted_close - last_close`), dan persentase perubahan (`$pct = $delta / $last_close * 100`).
 
 ### C. Lapisan Layanan Data & Integrasi API (`App\Services\PredictionService`)
@@ -184,7 +184,7 @@ Layanan FastAPI (`FastAPI(title="Lookback Bank - LSTM service")`) menyediakan en
 | Endpoint | Parameter | Output & Fungsi |
 |---|---|---|
 | `GET /health` | — | Memeriksa kesiapan server FastAPI dan keberadaan file `database/database.sqlite`. |
-| `GET /predict` | `ticker` (regex 4 huruf), `lookback` ($\ge 1$), `horizon` (`1..20`, default `1`) | Menghasilkan proyeksi harga penutupan rekursif untuk `1..horizon` hari bursa ke depan dalam format JSON. |
+| `GET /predict` | `ticker` (regex 4 huruf), `lookback` ($\ge 1$), `horizon` (`1..30`, default `1`) | Menghasilkan proyeksi harga penutupan rekursif untuk `1..horizon` hari bursa ke depan dalam format JSON. |
 
 *(Catatan: `main.py` juga memiliki endpoint `/evaluate` dan `/fetch-ohlcv`, namun kedua endpoint tersebut digunakan oleh alur pemeliharaan/admin di luar tampilan UI utama).*
 
@@ -211,7 +211,7 @@ Keempat model bank aktif (`BBCA`, `BBRI`, `BMRI`, `BBNI`) menggunakan scaler ber
 ### D. Arsitektur Model & Proses Proyeksi Rekursif (`/predict`)
 Berdasarkan file metadata (`ml_services/models/metadata_{TICKER}.json`):
 - **Arsitektur Jaringan:** `Bidirectional(LSTM 64, return_sequences) -> Dropout 0.2 -> LSTM 32 -> Dense 16 relu -> Dense 1`.
-- **Loss & Optimizer saat Training:** `huber` loss dengan `Adam(lr=0.001)`, dilatih multi-seed (`[42, 52, 62]`) pada data latih `2021-12-07` s.d. `2025-11-05` dan dievaluasi pada holdout `2025-11-06` s.d. `2026-11-06` (`240` hari).
+- **Loss & Optimizer saat Training:** `huber` loss dengan `Adam(lr=0.001)`, dilatih multi-seed (`[42, 52, 62]`) pada data latih `2022-01-27` s.d. `2025-12-23` dan dievaluasi pada holdout `2025-12-24` s.d. `2026-12-28` (`240` hari).
 - **Langkah Inferensi per Step (`step = 1..horizon`):**
   1. Ambil `lookback` baris fitur terakhir -> bentuk matriks `(lookback, 12)` -> transformasi menggunakan `f_scaler.transform()` (dan *clipping* jika `x_clip` tersedia) -> ubah bentuk ke tensor `(1, lookback, 12)` bertipe `float32`.
   2. Jalankan `model(x, training=False)` -> inverse transform output menggunakan `t_scaler` dan kalikan dengan `alpha` (`return_shrinkage_alpha = 1.0`) untuk memperoleh prediksi **log-return** $\hat{r}$.
@@ -228,10 +228,10 @@ Berikut adalah ringkasan konfigurasi model aktif dan jumlah data aktual yang ter
 
 | Ticker | Nama Emiten | Lookback Terbaik | Artefak Model & Scaler | Baris `stock_prices` & Rentang | WFV MAE (Rp) | WFV RMSE (Rp) | WFV MAPE (%) | Holdout MAE (Rp) | Holdout RMSE (Rp) | Holdout MAPE (%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **BBCA** | PT Bank Central Asia Tbk | `42` hari | `model_BBCA.keras`, `scaler_BBCA.pkl`, `metadata_BBCA.json` | 1.213 (`2021-11-10` s.d. `2026-11-27`) | 105,5734 | 137,8884 | 1,2448% | 106,6281 | 148,3595 | 1,7082% |
-| **BBRI** | PT Bank Rakyat Indonesia (Persero) Tbk | `42` hari | `model_BBRI.keras`, `scaler_BBRI.pkl`, `metadata_BBRI.json` | 1.198 (`2021-11-10` s.d. `2026-11-06`) | 58,5812 | 77,1718 | 1,6202% | 48,0342 | 69,1214 | 1,5459% |
-| **BMRI** | PT Bank Mandiri (Persero) Tbk | `42` hari | `model_BMRI.keras`, `scaler_BMRI.pkl`, `metadata_BMRI.json` | 1.213 (`2021-11-10` s.d. `2026-11-27`) | 75,3679 | 99,5401 | 1,6387% | 63,5480 | 91,6615 | 1,5258% |
-| **BBNI** | PT Bank Negara Indonesia (Persero) Tbk | `126` hari | `model_BBNI.keras`, `scaler_BBNI.pkl`, `metadata_BBNI.json` | 1.198 (`2021-11-10` s.d. `2026-11-06`) | 66,9060 | 88,0354 | 1,6931% | 55,7394 | 79,6816 | 1,5322% |
+| **BBCA** | PT Bank Central Asia Tbk | `42` hari | `model_BBCA.keras`, `scaler_BBCA.pkl`, `metadata_BBCA.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 103,6672 | 135,3459 | 1,2414% | 107,3014 | 149,6958 | 1,7909% |
+| **BBRI** | PT Bank Rakyat Indonesia (Persero) Tbk | `126` hari | `model_BBRI.keras`, `scaler_BBRI.pkl`, `metadata_BBRI.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 56,0170 | 74,3694 | 1,5603% | 48,5593 | 70,2242 | 1,5831% |
+| **BMRI** | PT Bank Mandiri (Persero) Tbk | `63` hari | `model_BMRI.keras`, `scaler_BMRI.pkl`, `metadata_BMRI.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 73,9930 | 96,2401 | 1,6264% | 62,8321 | 91,1285 | 1,5267% |
+| **BBNI** | PT Bank Negara Indonesia (Persero) Tbk | `63` hari | `model_BBNI.keras`, `scaler_BBNI.pkl`, `metadata_BBNI.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 63,0106 | 84,6420 | 1,5921% | 60,1775 | 83,6365 | 1,6784% |
 
 ---
 

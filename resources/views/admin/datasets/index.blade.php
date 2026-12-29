@@ -26,10 +26,19 @@
             del: null
          }">
 
-    <h1 class="font-display text-3xl font-extrabold tracking-tight">Kelola dataset OHLCV</h1>
-    <p class="mt-2 max-w-prose text-slate-600">
-        Ringkasan data harga OHLCV untuk keempat emiten perbankan.
-    </p>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <h1 class="font-display text-3xl font-extrabold tracking-tight">Kelola dataset OHLCV</h1>
+            <p class="mt-2 max-w-prose text-slate-600">
+                Ringkasan data harga OHLCV untuk keempat emiten perbankan. Tombol perbarui menarik harga penutupan final
+                terbaru dari Yahoo Finance dan memperbarui evaluasi prediksi (butuh internet dan layanan Python aktif).
+            </p>
+        </div>
+        <form method="POST" action="{{ route('admin.datasets.refresh-all') }}">
+            @csrf
+            <x-button type="submit">Perbarui semua data</x-button>
+        </form>
+    </div>
 
     @if ($errors->any())
         <div role="alert" class="mt-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">

@@ -5,8 +5,8 @@
 /storage/logs/*
 /tests
 /ml_services
-/hasil_capstone
-/app/hasil_prediksi_saham
+/hasil_prediksi_saham28des
+/hasil_prediksi_saham28des.zip
 /*.csv
 /*.py
 .env

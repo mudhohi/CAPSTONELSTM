@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PreTrainedModel;
 use App\Models\Stock;
+use App\Services\DatasetUpdater;
 use App\Services\OhlcvCsvParser;
 use App\Services\PredictionService;
 use App\Services\YfinanceClient;
@@ -19,7 +20,8 @@ use RuntimeException;
 /**
  * Admin: kelola dataset OHLCV. Hanya Administrator (middleware 'admin').
  *   - fetch()   : tarik dari Yahoo Finance (kode saham + rentang tanggal) -> emiten baru atau existing
- *   - refresh() : tombol Update per baris: tarik data terbaru sampai hari ini
+ *   - refresh() : tombol Update per baris: tarik data final terbaru
+ *   - refreshAll() : tombol "Perbarui semua data" (semua emiten sekaligus)
  *   - store()   : unggah CSV (cadangan saat offline)
  *   - destroy() : hapus data harga (opsional sekalian emiten dan model general-nya)
  */
@@ -106,22 +108,36 @@ class DatasetController extends Controller
         return redirect()->route('admin.datasets.index')->with('status', $msg);
     }
 
-    /** Tombol Update pada baris tabel: data terbaru sampai hari ini (mundur 7 hari agar nilai sementara hari terakhir ikut dikoreksi). */
-    public function refresh(Stock $stock, YfinanceClient $yf): RedirectResponse
+    /** Tombol Update pada baris tabel: data final terbaru untuk satu emiten. */
+    public function refresh(Stock $stock, DatasetUpdater $updater): RedirectResponse
     {
-        $start = $stock->data_end_date
-            ? $stock->data_end_date->copy()->subDays(7)->toDateString()
-            : now()->subYears(3)->toDateString();
-
         try {
-            $fetched = $yf->fetch("{$stock->ticker}.JK", $start, now()->toDateString());
+            $summary = $updater->refresh($stock);
         } catch (RuntimeException $e) {
             return back()->withErrors(['refresh' => "{$stock->ticker}: {$e->getMessage()}"]);
         }
 
-        $summary = $this->persist($stock, null, $fetched['rows'], null);
-
         return redirect()->route('admin.datasets.index')->with('status', $this->summaryMessage($stock->ticker, $summary, 'Yahoo Finance'));
+    }
+
+    /** Tombol "Perbarui semua data": kegagalan satu emiten tidak menghentikan yang lain. */
+    public function refreshAll(DatasetUpdater $updater): RedirectResponse
+    {
+        set_time_limit(300);   // beberapa emiten sekaligus bisa melewati batas bawaan 60 detik
+
+        $done = [];
+        $failed = [];
+        foreach (Stock::has('prices')->orderBy('ticker')->get() as $stock) {
+            try {
+                $done[] = $this->summaryMessage($stock->ticker, $updater->refresh($stock), 'Yahoo Finance');
+            } catch (RuntimeException $e) {
+                $failed["refresh_{$stock->ticker}"] = "{$stock->ticker}: {$e->getMessage()}";
+            }
+        }
+
+        $redirect = redirect()->route('admin.datasets.index')->withErrors($failed);
+
+        return $done ? $redirect->with('status', implode(' ', $done)) : $redirect;
     }
 
     // ------------------------------------------------------------------ CSV (cadangan)
@@ -274,26 +290,23 @@ class DatasetController extends Controller
         }
     }
 
-    /** Simpan harga + metadata emiten + (opsional) model dalam satu transaksi, lalu bersihkan cache proyeksi emiten itu. */
+    /** Simpan harga + metadata emiten + (opsional) model dalam satu transaksi, lalu perbarui cache dan prediksi. */
     private function persist(?Stock $existing, ?array $newStock, array $rows, ?callable $registerModel): array
     {
-        $summary = DB::transaction(function () use ($existing, $newStock, $rows, $registerModel) {
+        $updater = app(DatasetUpdater::class);
+
+        $summary = DB::transaction(function () use ($updater, $existing, $newStock, $rows, $registerModel) {
             $stock = $existing ?? Stock::create($newStock);
-
-            [$new, $updated, $changed] = $this->upsertPrices($stock, $rows);
-
-            $agg = DB::table('stock_prices')->where('stock_id', $stock->id)
-                ->selectRaw('MIN(date) as d1, MAX(date) as d2, COUNT(*) as n')->first();
-            $stock->update(['data_start_date' => $agg->d1, 'data_end_date' => $agg->d2, 'total_observations' => $agg->n]);
+            $result = $updater->store($stock, $rows);
 
             if ($registerModel) {
                 $registerModel($stock);
             }
 
-            return compact('stock', 'new', 'updated', 'changed', 'agg');
+            return ['stock' => $stock] + $result;
         });
 
-        app(PredictionService::class)->forgetForecasts($summary['stock']);
+        $summary['predictions'] = $updater->afterPriceChange($summary['stock']);   // di luar transaksi: Python membaca database
 
         return $summary;
     }
@@ -307,32 +320,13 @@ class DatasetController extends Controller
             $msg .= " Perhatian: {$s['changed']} tanggal lama berubah lebih dari 1% (kemungkinan beda penyesuaian dividen/split, atau data hari berjalan belum final). Pastikan konsisten dengan data latih model.";
         }
 
+        if ($s['predictions'] === null) {
+            $msg .= ' Evaluasi prediksi belum diperbarui karena layanan Python gagal dihubungi; jalankan ulang setelah aktif.';
+        } elseif ($s['predictions'] > 0) {
+            $msg .= " Evaluasi prediksi kini mencakup {$s['predictions']} hari bursa setelah periode holdout.";
+        }
+
         return $msg;
-    }
-
-    /** @return array{0:int,1:int,2:int} [baris baru, baris diperbarui, tanggal lama yang berubah >1%] */
-    private function upsertPrices(Stock $stock, array $rows): array
-    {
-        $existing = [];
-        foreach (array_chunk(array_keys($rows), 500) as $chunk) {
-            $existing += DB::table('stock_prices')->where('stock_id', $stock->id)->whereIn('date', $chunk)->pluck('close', 'date')->all();
-        }
-
-        $changed = 0;
-        foreach ($existing as $date => $old) {
-            if ($old > 0 && abs($rows[$date]['close'] - $old) / $old > 0.01) $changed++;
-        }
-
-        $now = now();
-        $batch = [];
-        foreach ($rows as $date => $r) {
-            $batch[] = ['stock_id' => $stock->id, 'date' => $date] + $r + ['created_at' => $now, 'updated_at' => $now];
-        }
-        foreach (array_chunk($batch, 150) as $chunk) {
-            DB::table('stock_prices')->upsert($chunk, ['stock_id', 'date'], ['open', 'high', 'low', 'close', 'volume', 'updated_at']);
-        }
-
-        return [count($rows) - count($existing), count($existing), $changed];
     }
 
     private function registerUploadedModel(Request $request, Stock $stock, int $lookback): void

@@ -20,9 +20,9 @@ Aplikasi web **VEKTORIS** dirancang sebagai dashboard akademik untuk memprediksi
 - **Purely Pre-Trained Base Model dari Google Colab:** Website ini tidak melakukan proses *training* di server web. Seluruh prediksi menggunakan *base model* **Bidirectional LSTM Multivariat** yang telah dilatih dan divalidasi di Google Colab, lalu diekspor menjadi artefak `.keras`, scaler `.pkl`/`.joblib`, dan metadata `.json`.
 - **Satu Lookback Terbaik per Emiten (Bukan Eksperimen Perbandingan di Web):** Dari variasi eksperimen *lookback window* (`21`, `42`, `63`, `126` hari perdagangan), setiap emiten pada website hanya mengaktifkan dan menggunakan **satu lookback window terbaik** hasil eksperimen:
   - `BBCA`: **42 hari** perdagangan
-  - `BBRI`: **42 hari** perdagangan
-  - `BMRI`: **42 hari** perdagangan
-  - `BBNI`: **126 hari** perdagangan
+  - `BBRI`: **126 hari** perdagangan
+  - `BMRI`: **63 hari** perdagangan
+  - `BBNI`: **63 hari** perdagangan
 
 ---
 
@@ -85,7 +85,7 @@ Seluruh logo emiten ditempatkan di dalam wadah berlatar putih bersih (`bg-white`
 
 ### A. Halaman Publik & Autentikasi
 1. **Landing Page (`GET /`, view `landing.blade.php`):**
-   - **Hero:** Penjelasan fokus prediksi 4 bank utama Indonesia dengan base model LSTM terbaik + widget ilustrasi interaktif pemilih emiten (`BBCA · 42 hari`, `BBRI · 42 hari`, `BMRI · 42 hari`, `BBNI · 126 hari`) yang memvisualisasikan lebar area *lookback* dan titik prediksi berikutnya.
+   - **Hero:** Penjelasan fokus prediksi 4 bank utama Indonesia dengan base model LSTM terbaik + widget ilustrasi interaktif pemilih emiten (`BBCA · 42 hari`, `BBRI · 126 hari`, `BMRI · 63 hari`, `BBNI · 63 hari`) yang memvisualisasikan lebar area *lookback* dan titik prediksi berikutnya.
    - **Tentang Proyek (`#tentang`):** 3 kartu penjelasan (*Base model dari Google Colab*, *Arsitektur microservice*, dan *Lookback terbaik per emiten*).
    - **Saham yang Didukung (`#saham`):** 4 kartu emiten perbankan lengkap dengan logo dan tautan langsung ke `/dashboard/{ticker}`.
    - **Yang Membuat Hasilnya Bisa Dipercaya (`#fitur`):** Section dark navy (`#051336`) dengan 4 kartu (*Evaluasi walk-forward & holdout*, *Metrik & akurasi terbuka*, *Proyeksi & analisa teknikal*, serta *Ekspor CSV dan PDF*).
@@ -102,7 +102,7 @@ Diimplementasikan oleh komponen Livewire `App\Livewire\StockPrediction` dan view
 #### Alur Pemuatan Dua Tahap (Non-Blocking UX)
 1. Saat halaman dibuka, Livewire memanggil `mount(?string $ticker)` (default `'BBCA'`, otomatis memilih model aktif dengan `wfv_mape` terendah via `alignLookback()`) dan merender kerangka *skeleton*.
 2. `wire:init="init"` memuat data historis dari SQLite via `PredictionService::series()` dan `PredictionService::technical()`, lalu mengirim event browser `prediction-loaded` dan `technical-loaded`.
-3. Setelah ApexCharts selesai menggambar grafik utama (`chart.render()`), Alpine memanggil `$wire.loadForecast()`. Laravel kemudian memanggil FastAPI `/predict` dengan `horizon = 20` (disimpan di cache Laravel selama 10 menit dengan kunci `lstm:forecast:{ticker}:{lookback}:{horizon}`). Menggeser slider horizon `1–20` hari tidak memanggil API ulang karena data 20 hari dipotong langsung di sisi backend (`array_slice`).
+3. Setelah ApexCharts selesai menggambar grafik utama (`chart.render()`), Alpine memanggil `$wire.loadForecast()`. Laravel kemudian memanggil FastAPI `/predict` dengan `horizon = 30` (disimpan di cache Laravel selama 10 menit dengan kunci `lstm:forecast:{ticker}:{lookback}:{horizon}`). Menggeser slider horizon `1–30` hari tidak memanggil API ulang karena data 30 hari dipotong langsung di sisi backend (`array_slice`).
 4. Jika layanan Python tidak aktif, grafik historis, metrik evaluasi, dan analisa teknikal tetap berjalan normal dari SQLite.
 
 #### Komponen Dashboard
@@ -111,10 +111,10 @@ Diimplementasikan oleh komponen Livewire `App\Livewire\StockPrediction` dan view
 - **Grafik Interaktif LSTM (ApexCharts):**
   - **Harga Aktual** (`#051336`, garis solid) — seluruh riwayat `close` dari `stock_prices` (atau fallback `predictions.actual_price`).
   - **Prediksi LSTM** (`#0066CC`, garis solid) — prediksi historis fase `holdout` dari tabel `predictions`.
-  - **Proyeksi ke Depan** (`#00C853`, garis putus-putus) — tersambung dari harga penutupan aktual terakhir untuk 1–20 hari bursa ke depan.
+  - **Proyeksi ke Depan** (`#00C853`, garis putus-putus) — tersambung dari harga penutupan aktual terakhir untuk 1–30 hari bursa ke depan.
   - **Garis Penanda `Final holdout`:** Anotasi vertikal pada awal periode pengujian *holdout*.
   - **Custom Hover Tooltip:** Menampilkan tanggal, Harga Aktual, Prediksi LSTM, Proyeksi ke depan, serta perhitungan **Selisih (Rp)** dan **Akurasi (%)** ($100\% - \text{APE}$) jika data aktual dan prediksi tersedia pada tanggal tersebut.
-- **Prediksi Hari Bursa ke Depan (Slider Horizon 1–20 Hari):**
+- **Prediksi Hari Bursa ke Depan (Slider Horizon 1–30 Hari, slider di atas grafik):**
   - 4 Kartu Ringkasan: (1) Prediksi harga hari ke-$N$ & tanggalnya, (2) Penutupan aktual terakhir, (3) Perubahan Rp & % terhadap penutupan terakhir (indikator hijau cerah untuk kenaikan), (4) Akurasi model ($100\% - \text{MAPE}$) beserta nilai `MAPE` dan `MAE`.
   - Tabel Rincian Harian: Proyeksi step `1..N`, tanggal bursa, harga prediksi, dan selisih persen terhadap penutupan terakhir.
 - **Metrik Evaluasi & Tabel Perbandingan:**
@@ -162,7 +162,7 @@ Layanan Python FastAPI berjalan pada `http://127.0.0.1:8001` (dikonfigurasi lewa
 Berdasarkan `ml_services/models/metadata_{TICKER}.json`:
 - **Arsitektur:** `Bidirectional(LSTM 64, return_sequences) -> Dropout 0.2 -> LSTM 32 -> Dense 16 relu -> Dense 1`
 - **Loss & Optimizer:** `huber` loss, `Adam(lr=0.001)`
-- **Training Multi-Seed:** Dilatih menggunakan 3 seed (`[42, 52, 62]`) pada data historis `2021-12-07` s.d. `2025-11-05` dan periode holdout `2025-11-06` s.d. `2026-11-06` (`240` hari perdagangan).
+- **Training Multi-Seed:** Dilatih menggunakan 3 seed (`[42, 52, 62]`) pada data historis `2022-01-27` s.d. `2025-12-23` dan periode holdout `2025-12-24` s.d. `2026-12-28` (`240` hari perdagangan).
 - **12 Fitur Multivariat (`_build_ohlcv_features`):**
   1. `Open`
   2. `High`
@@ -182,24 +182,24 @@ Berdasarkan `ml_services/models/metadata_{TICKER}.json`:
   - Harga penutupan direkonstruksi dengan rumus:
     $$\widehat{\text{Close}}_t = \text{Close}_{t-1} \times \exp(\alpha \times \hat{r}_t)$$
     dengan $\alpha$ (`return_shrinkage_alpha`) bernilai `1.0` pada metadata keempat bank.
-  - Untuk proyeksi rekursif $1..20$ hari ke depan (`/predict`), tanggal bursa berikutnya dimajukan menggunakan `pd.offsets.BDay(1)` (melewati akhir pekan; libur bursa belum diperhitungkan), dan OHLCV sintetis hari prediksi (`Open = prev_price`, `High = max(prev_price, price)`, `Low = min(prev_price, price)`, `Close = price`, `Volume = last_vol`) ditambahkan kembali ke jendela untuk menghitung fitur langkah berikutnya.
+  - Untuk proyeksi rekursif $1..30$ hari ke depan (`/predict`), tanggal bursa berikutnya dimajukan menggunakan `pd.offsets.BDay(1)` (melewati akhir pekan; libur bursa belum diperhitungkan), dan OHLCV sintetis hari prediksi (`Open = prev_price`, `High = max(prev_price, price)`, `Low = min(prev_price, price)`, `Close = price`, `Volume = last_vol`) ditambahkan kembali ke jendela untuk menghitung fitur langkah berikutnya.
 
 ### Konfigurasi & Metrik Model Aktif Saat Ini (Data SQLite)
 
 | Ticker | Nama Emiten | Lookback Aktif | File Model & Scaler | Data OHLCV (Baris & Rentang) | WFV MAE (Rp) | WFV RMSE (Rp) | WFV MAPE (%) | Holdout MAE (Rp) | Holdout RMSE (Rp) | Holdout MAPE (%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **BBCA** | PT Bank Central Asia Tbk | `42` hari | `model_BBCA.keras`, `scaler_BBCA.pkl`, `metadata_BBCA.json` | 1.213 (`2021-11-10` s.d. `2026-11-27`) | 105,5734 | 137,8884 | 1,2448% | 106,6281 | 148,3595 | 1,7082% |
-| **BBRI** | PT Bank Rakyat Indonesia (Persero) Tbk | `42` hari | `model_BBRI.keras`, `scaler_BBRI.pkl`, `metadata_BBRI.json` | 1.198 (`2021-11-10` s.d. `2026-11-06`) | 58,5812 | 77,1718 | 1,6202% | 48,0342 | 69,1214 | 1,5459% |
-| **BMRI** | PT Bank Mandiri (Persero) Tbk | `42` hari | `model_BMRI.keras`, `scaler_BMRI.pkl`, `metadata_BMRI.json` | 1.213 (`2021-11-10` s.d. `2026-11-27`) | 75,3679 | 99,5401 | 1,6387% | 63,5480 | 91,6615 | 1,5258% |
-| **BBNI** | PT Bank Negara Indonesia (Persero) Tbk | `126` hari | `model_BBNI.keras`, `scaler_BBNI.pkl`, `metadata_BBNI.json` | 1.198 (`2021-11-10` s.d. `2026-11-06`) | 66,9060 | 88,0354 | 1,6931% | 55,7394 | 79,6816 | 1,5322% |
+| **BBCA** | PT Bank Central Asia Tbk | `42` hari | `model_BBCA.keras`, `scaler_BBCA.pkl`, `metadata_BBCA.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 103,6672 | 135,3459 | 1,2414% | 107,3014 | 149,6958 | 1,7909% |
+| **BBRI** | PT Bank Rakyat Indonesia (Persero) Tbk | `126` hari | `model_BBRI.keras`, `scaler_BBRI.pkl`, `metadata_BBRI.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 56,0170 | 74,3694 | 1,5603% | 48,5593 | 70,2242 | 1,5831% |
+| **BMRI** | PT Bank Mandiri (Persero) Tbk | `63` hari | `model_BMRI.keras`, `scaler_BMRI.pkl`, `metadata_BMRI.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 73,9930 | 96,2401 | 1,6264% | 62,8321 | 91,1285 | 1,5267% |
+| **BBNI** | PT Bank Negara Indonesia (Persero) Tbk | `63` hari | `model_BBNI.keras`, `scaler_BBNI.pkl`, `metadata_BBNI.json` | 1.232 (`2021-11-10` s.d. `2026-12-28`) | 63,0106 | 84,6420 | 1,5921% | 60,1775 | 83,6365 | 1,6784% |
 
-*(Catatan: Folder `ml_services/models/` juga menyimpan artefak `bundle_{TICKER}.joblib` serta cadangan model `bbca_21` dan `bbca_126`, namun yang berstatus aktif di tabel `pre_trained_models` adalah tepat 1 model terbaik per emiten di atas).*
+*(Catatan: Folder `ml_services/models/` berisi tepat 1 model per emiten di atas, ditambah model `model_general_{lookback}` untuk emiten baru. Pasang ulang dari hasil notebook dengan `php artisan lstm:import-results` lalu `php artisan lstm:import-ohlcv`; harga memakai yfinance adjusted (`auto_adjust=True`), sama dengan data latih).*
 
 ### Endpoint FastAPI
 | Endpoint | Parameter | Fungsi |
 |---|---|---|
 | `GET /health` | — | Mengecek status layanan dan keberadaan file `database.sqlite`. |
-| `GET /predict` | `ticker` (4 huruf), `lookback` ($\ge 1$), `horizon` (`1..20`, default `1`) | Menghasilkan proyeksi harga rekursif `1–20` hari bursa ke depan dari `stock_prices` terbaru. |
+| `GET /predict` | `ticker` (4 huruf), `lookback` ($\ge 1$), `horizon` (`1..30`, default `1`) | Menghasilkan proyeksi harga rekursif `1–30` hari bursa ke depan dari `stock_prices` terbaru. |
 | `GET /evaluate` | `ticker` (4 huruf), `lookback` ($\ge 1$) | Menghitung prediksi *holdout* (20% data terakhir) dan metrik `mae`, `rmse`, `mape`. |
 | `GET /fetch-ohlcv` | `symbol` (otomatis tambah `.JK` jika 4 huruf), `start`, `end` (`YYYY-MM-DD`) | Mengambil data OHLCV harian mentah (`auto_adjust=False`) dan nama perusahaan dari Yahoo Finance (`yfinance`). |
 

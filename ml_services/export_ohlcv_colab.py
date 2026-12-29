@@ -7,7 +7,7 @@ OUT = '/content/drive/MyDrive/capstone-lstm/ohlcv'   # ubah sesuai folder Drive 
 os.makedirs(OUT, exist_ok=True)
 
 def export_ohlcv(df, ticker):
-    """df: DataFrame harga harian MENTAH yang sama dengan yang dipakai training (index = tanggal)."""
+    """df: DataFrame harga harian yang sama dengan yang dipakai training, yaitu yfinance auto_adjust=True (index = tanggal)."""
     d = df.copy()
     if isinstance(d.columns, pd.MultiIndex):          # hasil yfinance versi baru memakai kolom bertingkat
         d.columns = d.columns.get_level_values(0)
@@ -16,7 +16,7 @@ def export_ohlcv(df, ticker):
     d.columns = [str(c).lower() for c in d.columns]   # Date/Open/High/Low/Close/Volume -> huruf kecil
     d = d[['date', 'open', 'high', 'low', 'close', 'volume']]
     d['date'] = pd.to_datetime(d['date']).dt.strftime('%Y-%m-%d')
-    d = d[(d['date'] >= '2021-11-10') & (d['date'] <= '2026-11-06')].sort_values('date')
+    d = d[(d['date'] >= '2021-11-10') & (d['date'] <= '2026-12-28')].sort_values('date')
     d.to_csv(f'{OUT}/ohlcv_{ticker.lower()}.csv', index=False)
     print(ticker, len(d), 'baris', d['date'].min(), 's.d.', d['date'].max())
 

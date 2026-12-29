@@ -6,9 +6,9 @@ use App\Models\Stock;
 use Illuminate\Database\Seeder;
 
 /**
- * Hanya data master emiten (sesuai laporan: 10 Nov 2021 s.d. 6 Nov 2026,
- * 1.198 observasi per emiten). Metrik dan prediksi TIDAK di-seed: isi dari
- * hasil notebook asli lewat impor SQL dump.
+ * Hanya data master emiten (10 Nov 2021 s.d. 28 Des 2026, 1.232 observasi
+ * per emiten). Metrik, prediksi, dan harga TIDAK di-seed: isi lewat
+ * `php artisan lstm:import-results` lalu `php artisan lstm:import-ohlcv`.
  */
 class StockSeeder extends Seeder
 {
@@ -25,8 +25,8 @@ class StockSeeder extends Seeder
             Stock::updateOrCreate(['ticker' => $ticker], [
                 'name' => $name,
                 'data_start_date' => '2021-11-10',
-                'data_end_date' => '2026-11-06',
-                'total_observations' => 1198,
+                'data_end_date' => '2026-12-28',
+                'total_observations' => 1232,
             ]);
         }
     }

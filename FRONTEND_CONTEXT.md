@@ -73,7 +73,7 @@ Pemetaan aset dilakukan melalui `Stock::logoPath()` (`app/Models/Stock.php`):
 Terdiri dari 4 bagian utama dengan navigasi *smooth scroll*:
 1. **Hero Section:**
    - Judul utama dan ringkasan fokus proyek pada 4 bank utama Indonesia menggunakan *base model* Bidirectional LSTM Multivariat terlatih dari Google Colab.
-   - **Widget Ilustrasi Lookback Interaktif (Alpine.js + SVG Dinamis):** Tombol pilihan 4 emiten beserta lookback terbaiknya (`BBCA · 42 hari`, `BBRI · 42 hari`, `BMRI · 42 hari`, `BBNI · 126 hari`). Mengklik tombol akan menganimasikan lebar `<rect>` area lookback biru elektrik (`#0066CC`) pada grafik SVG skematis dan memperbarui keterangan secara real-time.
+   - **Widget Ilustrasi Lookback Interaktif (Alpine.js + SVG Dinamis):** Tombol pilihan 4 emiten beserta lookback terbaiknya (`BBCA · 42 hari`, `BBRI · 126 hari`, `BMRI · 63 hari`, `BBNI · 63 hari`). Mengklik tombol akan menganimasikan lebar `<rect>` area lookback biru elektrik (`#0066CC`) pada grafik SVG skematis dan memperbarui keterangan secara real-time.
 2. **Tentang Proyek (`#tentang`):**
    - 3 kartu penjelasan ringkas: *Base model dari Google Colab*, *Arsitektur microservice*, dan *Lookback terbaik per emiten*.
 3. **Saham yang Didukung (`#saham`):**
@@ -104,8 +104,8 @@ Halaman inti aplikasi yang terhubung ke komponen Livewire `App\Livewire\StockPre
   - 3 Seri: **Harga aktual** (`#051336`, solid), **Prediksi LSTM** (`#0066CC`, solid), dan **Proyeksi ke depan** (`#00C853`, garis putus-putus `dashArray: 6`).
   - **Custom Hover Tooltip:** Merender HTML kustom menggunakan `Map` lookup (`actualMap`, `predMap`, `fcMap`) per timestamp UTC, menampilkan Harga Aktual, Prediksi LSTM, Proyeksi, serta **Selisih (Rp)** dan **Akurasi (%)** ($100\% - \text{APE}$) jika aktual dan prediksi tersedia pada tanggal yang sama.
   - **Anotasi Holdout:** Garis vertikal `Final holdout` berwarna `#0066CC`.
-- **Panel Proyeksi Hari Bursa ke Depan (Slider Horizon 1–20):**
-  - Input `<input type="range" min="1" max="20">` dengan `wire:model.live.debounce.250ms="horizon"`.
+- **Panel Proyeksi Hari Bursa ke Depan (Slider Horizon 1–30, slider di atas grafik utama):**
+  - Input `<input type="range" min="1" max="30">` dengan `wire:model.live.debounce.250ms="horizon"`.
   - 4 Kartu Ringkasan: Prediksi hari ke-$N$, Penutupan aktual terakhir, Perubahan (Naik/Turun dalam Rp dan % dengan aksen hijau cerah + dot `#00E676` saat naik), dan Akurasi model ($100\% - \text{MAPE}$ beserta info `MAPE` & `MAE`).
   - Tabel rincian proyeksi harian (Hari ke-, Tanggal, Prediksi Rp, Selisih %).
 - **Metrik Evaluasi & Tabel Perbandingan:**

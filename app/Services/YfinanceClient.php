@@ -13,6 +13,19 @@ use Throwable;
  */
 class YfinanceClient
 {
+    public const MARKET_TIMEZONE = 'Asia/Jakarta';
+
+    /** Bursa tutup sekitar 16.15 WIB; mulai jam ini harga penutupan hari berjalan dianggap final. */
+    private const FINAL_HOUR = 17;
+
+    /** Tanggal terbaru yang harganya sudah final. */
+    public static function lastFinalDate(): string
+    {
+        $now = now(self::MARKET_TIMEZONE);
+
+        return ($now->hour >= self::FINAL_HOUR ? $now : $now->subDay())->toDateString();
+    }
+
     /**
      * @return array{ticker:string, company_name:?string, rows: array<string, array{open:float,high:float,low:float,close:float,volume:int}>}
      */
@@ -36,6 +49,7 @@ class YfinanceClient
         }
 
         $json = $response->json();
+        $lastFinal = self::lastFinalDate();
         $rows = [];
         foreach (($json['rows'] ?? []) as $r) {
             $o = (float) ($r['open'] ?? 0);
@@ -45,6 +59,9 @@ class YfinanceClient
             if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($r['date'] ?? '')) || $o <= 0 || $h <= 0 || $l <= 0 || $c <= 0) {
                 continue;   // baris rusak dilewati
             }
+            if ($r['date'] > $lastFinal) {
+                continue;   // bursa belum tutup: harga hari ini masih berubah
+            }
             $rows[$r['date']] = [
                 'open' => round($o, 2), 'high' => round($h, 2), 'low' => round($l, 2), 'close' => round($c, 2),
                 'volume' => (int) round((float) ($r['volume'] ?? 0)),
@@ -52,7 +69,7 @@ class YfinanceClient
         }
 
         if (! $rows) {
-            throw new RuntimeException('Yahoo Finance tidak mengembalikan baris harga yang valid untuk rentang ini.');
+            throw new RuntimeException('Yahoo Finance tidak mengembalikan baris harga final yang valid untuk rentang ini.');
         }
 
         ksort($rows);

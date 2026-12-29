@@ -1,6 +1,6 @@
 """
 Layanan prediksi LSTM (FastAPI) untuk dashboard Laravel.
-Kontrak: GET /predict?ticker=BBCA&lookback=21&horizon=7      (horizon opsional, 1-20, default 1)
+Kontrak: GET /predict?ticker=BBCA&lookback=21&horizon=7      (horizon opsional, 1-30, default 1)
          -> {"ticker","lookback","horizon","next_date","next_close_pred","forecasts":[{"step","date","predicted_close"}],
              "last_data_date","data_source","scaler","model_type"}      (lihat PredictionService::nextDay)
 
@@ -25,6 +25,7 @@ import math
 import os
 import re
 import sqlite3
+from bisect import bisect_right
 from functools import lru_cache
 from pathlib import Path
 
@@ -231,7 +232,7 @@ def _last_ohlcv(ticker: str, n: int) -> list[tuple]:
 def predict(
     ticker: str = Query(..., pattern=r"^[A-Za-z]{4}$"),
     lookback: int = Query(..., ge=1),
-    horizon: int = Query(1, ge=1, le=20),
+    horizon: int = Query(1, ge=1, le=30),
 ):
     ticker = ticker.upper()
     model_id, model, scaler, scaler_kind, general = _resolve_model(ticker, lookback, active_only=True)
@@ -259,7 +260,7 @@ def predict(
                 if x_clip is not None:
                     x_scaled = np.clip(x_scaled, -float(x_clip), float(x_clip))
                 x = x_scaled.reshape(1, lookback, len(feat_cols)).astype("float32")
-                y = np.array(model(x, training=False))
+                y = model.predict_on_batch(x)   # jauh lebih cepat daripada model(x) yang berjalan eager
                 r = float(t_scaler.inverse_transform(y.reshape(-1, 1))[0, 0]) * alpha
                 prev_price = price
                 price *= math.exp(r)
@@ -305,7 +306,7 @@ def predict(
             price = closes[-1]
             for step in range(1, horizon + 1):
                 x = scaler.transform(np.array(returns[-lookback:]).reshape(-1, 1)).reshape(1, lookback, 1).astype("float32")
-                y = np.array(model(x, training=False))
+                y = model.predict_on_batch(x)   # jauh lebih cepat daripada model(x) yang berjalan eager
                 r = float(scaler.inverse_transform(y.reshape(-1, 1))[0, 0])   # prediksi log-return
                 returns.append(r)
                 price *= math.exp(r)                          # Close_t+1 = Close_t x e^r
@@ -315,7 +316,7 @@ def predict(
             window = closes[:]
             for step in range(1, horizon + 1):
                 x = scaler.transform(np.array(window[-lookback:]).reshape(-1, 1)).reshape(1, lookback, 1)
-                y = np.array(model(x, training=False))
+                y = model.predict_on_batch(x)   # jauh lebih cepat daripada model(x) yang berjalan eager
                 price = float(scaler.inverse_transform(y.reshape(-1, 1))[0, 0])
                 window.append(price)                          # geser jendela: tambah prediksi, buang yang terlama
                 day = day + pd.offsets.BDay(1)
@@ -337,13 +338,26 @@ def predict(
     }
 
 
+def _start_index(dates: list[str], min_start: int, since: str | None) -> int:
+    """Indeks tanggal pertama yang dinilai: semua tanggal setelah `since`, atau 20% data terakhir."""
+    if since:
+        return max(min_start, bisect_right(dates, since))   # bisa == len(dates): belum ada tanggal baru
+    start = max(min_start, int(len(dates) * 0.8))
+    return start if start < len(dates) else min_start
+
+
 @app.get("/evaluate")
 def evaluate(
     ticker: str = Query(..., pattern=r"^[A-Za-z]{4}$"),
     lookback: int = Query(..., ge=1),
+    since: str | None = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"),
 ):
-    """Hitung prediksi holdout (20% data terakhir) dan metrik MAE/RMSE/MAPE dari model aktif."""
+    """
+    Prediksi 1 hari ke depan (memakai harga aktual sampai hari sebelumnya) beserta MAE/RMSE/MAPE dari model aktif.
+    Tanpa `since`: 20% data terakhir. Dengan `since`: hanya tanggal setelah `since` (data baru sesudah holdout).
+    """
     ticker = ticker.upper()
+    nothing_new = {"ticker": ticker, "lookback": lookback, "metrics": {}, "predictions": []}
     _, model, scaler, _, general = _resolve_model(ticker, lookback, active_only=False)
 
     # Cabang model multivariat (scaler berupa dict dengan feature_scaler/x_scaler + target_scaler/y_scaler)
@@ -359,9 +373,9 @@ def evaluate(
         if len(df) < lookback + 2:
             raise HTTPException(409, f"Data fitur OHLCV {ticker} hanya {len(df)} baris, butuh minimal {lookback + 2}.")
 
-        split_idx = max(lookback + 1, int(len(df) * 0.8))
+        split_idx = _start_index([str(d)[:10] for d in df["date"]], lookback + 1, since)
         if split_idx >= len(df):
-            split_idx = lookback + 1
+            return nothing_new
 
         try:
             scaled = f_scaler.transform(df[feat_cols].to_numpy(dtype="float64"))
@@ -411,11 +425,11 @@ def evaluate(
     dates = [str(r[0])[:10] for r in rows]
     closes = np.array([float(r[1]) for r in rows], dtype="float64")
 
-    # Holdout = 20% terakhir (minimal setelah indeks lookback agar jendela selalu penuh)
+    # Mulai setelah indeks lookback agar jendela selalu penuh
     min_start = lookback + 1 if general else lookback
-    split_idx = max(min_start, int(len(closes) * 0.8))
+    split_idx = _start_index(dates, min_start, since)
     if split_idx >= len(closes):
-        split_idx = min_start
+        return nothing_new
 
     try:
         if general:

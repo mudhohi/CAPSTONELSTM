@@ -14,18 +14,22 @@ use Livewire\Component;
  * Alur pemuatan (agar halaman terasa cepat):
  *  1. init()         -> grafik LSTM + data analisa teknikal (dari DB)
  *  2. loadForecast() -> dipanggil browser SETELAH grafik tergambar; memanggil FastAPI sekali
- *                       untuk 20 hari lalu dipotong sesuai slider, jadi menggeser slider instan.
+ *                       untuk MAX_HORIZON hari lalu dipotong sesuai slider, jadi menggeser slider instan.
  */
 #[Layout('components.layouts.app')]
 class StockPrediction extends Component
 {
-    public const MAX_HORIZON = 20;
+    public const MAX_HORIZON = PredictionService::MAX_HORIZON;
+    public const DEFAULT_HORIZON = 7;
+    /** Pilihan jumlah hari pada tabel Evaluasi prediksi (0 = semua). */
+    public const EVAL_RANGES = [7, 30, 90, 0];
 
     public bool $ready = false;
     public bool $forecastReady = false;
     public string $ticker = 'BBCA';
     public int $lookback = 21;   // diisi otomatis dari model aktif, tidak dipilih pengguna
-    public int $horizon = 1;
+    public int $horizon = self::DEFAULT_HORIZON;
+    public int $evalRange = 30;
 
     public function mount(?string $ticker = null): void
     {
@@ -54,7 +58,7 @@ class StockPrediction extends Component
     {
         if (Stock::where('ticker', $ticker)->exists()) {
             $this->ticker = $ticker;
-            unset($this->stock, $this->models, $this->forecast); // buang cache computed
+            unset($this->stock, $this->models, $this->forecast, $this->evaluation); // buang cache computed
             $this->alignLookback();
             $this->forecastReady = false;   // kartu proyeksi kembali ke skeleton
             $this->pushChart();
@@ -76,6 +80,23 @@ class StockPrediction extends Component
         if ($this->forecastReady) {
             $this->dispatch('forecast-updated', forecast: $this->forecastSeries());
         }
+    }
+
+    public function updatedEvalRange(): void
+    {
+        if (! in_array($this->evalRange, self::EVAL_RANGES, true)) {
+            $this->evalRange = 30;
+        }
+    }
+
+    /** Prediksi vs harga aktual per hari (terbaru dulu) beserta rata-ratanya untuk rentang yang dipilih. */
+    #[Computed]
+    public function evaluation(): array
+    {
+        $all = app(PredictionService::class)->evaluation($this->stock, $this->lookback);
+        $rows = $this->evalRange ? $all->take($this->evalRange) : $all;
+
+        return ['rows' => $rows, 'accuracy' => $rows->avg('accuracy'), 'diff' => $rows->avg('diff')];
     }
 
     private function pushChart(): void

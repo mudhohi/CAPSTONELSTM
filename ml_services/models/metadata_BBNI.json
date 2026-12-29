@@ -1,15 +1,15 @@
 {
   "ticker": "BBNI",
-  "lookback": 126,
+  "lookback": 63,
   "seeds": [
     42,
     52,
     62
   ],
   "epochs_per_seed": [
-    15,
-    14,
-    13
+    23,
+    19,
+    24
   ],
   "features": [
     "Open",
@@ -31,13 +31,13 @@
   "architecture": "Bidirectional(LSTM 64, return_sequences) -> Dropout 0.2 -> LSTM 32 -> Dense 16 relu -> Dense 1",
   "loss": "huber",
   "optimizer": "Adam(lr=0.001)",
-  "training_start": "2021-12-07",
-  "training_end": "2025-11-05",
-  "scaler_fit_end": "2025-05-06",
-  "n_fit_samples": 691,
-  "n_inner_validation_samples": 122,
-  "holdout_start": "2025-11-06",
-  "holdout_end": "2026-11-06",
+  "training_start": "2022-01-27",
+  "training_end": "2025-12-23",
+  "scaler_fit_end": "2025-06-18",
+  "n_fit_samples": 743,
+  "n_inner_validation_samples": 131,
+  "holdout_start": "2025-12-24",
+  "holdout_end": "2026-12-28",
   "holdout_days": 240,
   "model_file": "model_BBNI.keras",
   "scaler_file": "scaler_BBNI.pkl"

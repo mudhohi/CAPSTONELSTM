@@ -143,19 +143,19 @@ def cmd_api(a):
 
     # A-03
     parts, ok = [], True
-    for h, want in ((1, 1), (20, 20)):
+    for h, want in ((1, 1), (30, 30)):
         r = G(f"/predict?ticker={tk}&lookback={lb}&horizon={h}")
         j = as_json(r) or {}
         n = len(j.get("forecasts") or [])
         parts.append(f"h={h}: HTTP {r['status']}, {n} proyeksi ({r['ms']:.0f} ms)")
         ok &= (r["status"] == 200 and n == want)
-    r = G(f"/predict?ticker={tk}&lookback={lb}&horizon=21")
-    parts.append(f"h=21: HTTP {r['status']} ({as_text(r)[:110].strip()})")
+    r = G(f"/predict?ticker={tk}&lookback={lb}&horizon=31")
+    parts.append(f"h=31: HTTP {r['status']} ({as_text(r)[:110].strip()})")
     ok &= (r["status"] == 422)
     r2 = G("/health")
     parts.append(f"/health sesudahnya: HTTP {r2['status']}")
     ok &= (r2["status"] == 200)
-    rec.add("A-03", "Nilai batas horizon 1, 20, 21", "; ".join(parts), ok)
+    rec.add("A-03", "Nilai batas horizon 1, 30, 31", "; ".join(parts), ok)
 
     # A-04
     parts, ok = [], True
@@ -580,8 +580,8 @@ def cmd_web(a):
 
 # --------------------------------------------------------------------------- metrik : Tabel 4.8
 REF = {  # nilai tersimpan pada Tabel 4.8/3.1 laporan (MAE, RMSE, MAPE %)
-    "BBCA": (106.6281, 148.3595, 1.7082), "BBRI": (48.0342, 69.1214, 1.5459),
-    "BMRI": (63.5480, 91.6615, 1.5258), "BBNI": (55.7394, 79.6816, 1.5322),
+    "BBCA": (107.3014, 149.6958, 1.7909), "BBRI": (48.5593, 70.2242, 1.5831),
+    "BMRI": (62.8321, 91.1285, 1.5267), "BBNI": (60.1775, 83.6365, 1.6784),
 }
 
 
@@ -671,8 +671,8 @@ def main():
     common(p, "hasil_reload.csv")
     p.add_argument("--base", default="http://127.0.0.1:8001")
     p.add_argument("--timeout", type=int, default=120)
-    p.add_argument("--model", required=True, help="berkas model aktif, mis. ml_services\\models\\model_bbca_42.keras")
-    p.add_argument("--donor", required=True, help="model lain berlookback dan fitur sama, mis. model_bbri_42.keras")
+    p.add_argument("--model", required=True, help="berkas model aktif, mis. ml_services\\models\\model_BMRI.keras")
+    p.add_argument("--donor", required=True, help="model lain berlookback dan fitur sama, mis. model_BBNI.keras")
     p.set_defaults(fn=cmd_reload)
 
     p = sub.add_parser("db", help="D-01, D-02 (pada salinan database)")

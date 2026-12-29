@@ -1,39 +1,29 @@
 @php
     // Format angka gaya Indonesia; nilai kosong tampil "-" (tidak ada angka rekaan).
     $fmt = fn ($v, $d = 2) => is_null($v) ? '-' : number_format((float) $v, $d, ',', '.');
-    $model = $ready ? $this->models->get($lookback) : null;
+    // Kartu, header, dan tabel langsung dirender (tanpa skeleton) supaya posisi logo dan isi halaman tidak bergeser.
+    $model = $this->models->get($lookback);
     // Proyeksi hanya dihitung setelah grafik tergambar (loadForecast), supaya halaman tidak menunggu API Python.
-    $fc = ($ready && $forecastReady) ? $this->forecast : null;
+    $fc = $forecastReady ? $this->forecast : null;
+    $stockOptions = $this->stocks->map(fn ($s) => [
+        'ticker' => $s->ticker,
+        'name'   => $s->name,
+        'logo'   => $s->logoPath() ? asset($s->logoPath()) : null,
+    ])->values();
+    $currentStockOpt = $stockOptions->firstWhere('ticker', $ticker) ?? $stockOptions->first();
 @endphp
 
 {{-- wire:init: jalankan init() segera setelah halaman terbuka --}}
-<div wire:init="init" class="mx-auto max-w-6xl px-5 py-10">
+<div wire:init="init" class="mx-auto max-w-6xl px-5 py-8">
 
-    <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink">Prediksi harga penutupan</h1>
-    <p class="mt-2 max-w-prose text-slate-600">Pilih emiten perbankan atau cari lewat dropdown. Model terbaik dan lookback window-nya dipilih otomatis dari hasil eksperimen.</p>
-
-    {{-- ===================== Dropdown pencarian + Kartu pilihan emiten (4 bank) ===================== --}}
-    @unless ($ready)
-        <div class="mt-6">
-            <x-skeleton class="h-11 w-full max-w-sm !rounded-xl" />
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div>
+            <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink">Prediksi harga penutupan</h1>
+            <p class="mt-2 max-w-prose text-slate-600">Pilih emiten perbankan atau cari lewat dropdown. Model terbaik dan lookback window-nya dipilih otomatis dari hasil eksperimen.</p>
         </div>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach (range(1, 4) as $i)
-                <x-skeleton class="h-24 w-full !rounded-2xl" />
-            @endforeach
-        </div>
-    @else
-        @php
-            $stockOptions = $this->stocks->map(fn ($s) => [
-                'ticker' => $s->ticker,
-                'name'   => $s->name,
-                'logo'   => $s->logoPath() ? asset($s->logoPath()) : null,
-            ])->values();
-            $currentStockOpt = $stockOptions->firstWhere('ticker', $ticker) ?? $stockOptions->first();
-        @endphp
 
         {{-- Dropdown pencarian emiten --}}
-        <div class="mt-6 max-w-md"
+        <div class="w-full shrink-0 lg:w-96"
              x-data="{
                 open: false,
                 q: '',
@@ -98,85 +88,96 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        {{-- Kartu pilihan emiten (4 bank) --}}
-        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach ($this->stocks as $s)
-                @php $active = $s->ticker === $ticker; @endphp
-                <button type="button" wire:key="stock-{{ $s->ticker }}"
-                        wire:click="selectStock('{{ $s->ticker }}')"
-                        x-on:click="$dispatch('prediction-loading')"
-                        @class([
-                            'group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 btn-fx',
-                            'border-harbor bg-mist ring-2 ring-harbor/20 shadow-sm' => $active,
-                            'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-harbor hover:shadow-md' => ! $active,
-                        ])>
-                    <div class="flex items-center justify-between gap-2">
-                        @if ($s->logoPath())
-                            <span class="flex h-10 items-center justify-center rounded-xl border border-slate-100 bg-white px-2.5 py-1">
-                                <img src="{{ asset($s->logoPath()) }}" alt="Logo {{ $s->ticker }}" class="max-h-7 w-auto max-w-[100px] object-contain">
-                            </span>
-                        @endif
+    {{-- Kartu pilihan emiten (4 bank). Wadah logo berukuran tetap: ukurannya tidak berubah saat gambar termuat. --}}
+    <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        @foreach ($this->stocks as $s)
+            @php $active = $s->ticker === $ticker; @endphp
+            <button type="button" wire:key="stock-{{ $s->ticker }}"
+                    wire:click="selectStock('{{ $s->ticker }}')"
+                    x-on:click="$dispatch('prediction-loading')"
+                    @class([
+                        'flex flex-col items-start gap-2 rounded-2xl border p-3 text-left btn-fx sm:flex-row sm:items-center sm:gap-3',
+                        'border-harbor bg-mist ring-2 ring-harbor/20 shadow-sm' => $active,
+                        'border-slate-200 bg-white hover:border-harbor' => ! $active,
+                    ])>
+                @if ($s->logoPath())
+                    <span class="flex h-11 w-20 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-white px-2">
+                        <img src="{{ asset($s->logoPath()) }}" alt="Logo {{ $s->ticker }}" class="max-h-7 max-w-full object-contain">
+                    </span>
+                @endif
+                <span class="w-full min-w-0">
+                    <span class="flex items-center gap-2">
+                        <span class="font-display text-lg font-extrabold tracking-tight text-ink">{{ $s->ticker }}</span>
                         <span @class([
-                            'rounded-full px-2.5 py-0.5 text-xs font-bold',
+                            'rounded-full px-2 py-0.5 text-[11px] font-bold',
                             'bg-growth/25 text-emerald-900' => $active,
                             'bg-slate-100 text-slate-600' => ! $active,
                         ])>{{ $active ? 'Aktif' : 'Pilih' }}</span>
-                    </div>
-                    <div class="mt-3">
-                        <div class="font-display text-lg font-extrabold tracking-tight text-ink">{{ $s->ticker }}</div>
-                        <div class="truncate text-xs text-slate-600">{{ $s->name }}</div>
-                    </div>
-                </button>
-            @endforeach
-        </div>
-    @endunless
+                    </span>
+                    <span class="block truncate text-xs text-slate-600" title="{{ $s->name }}">{{ str_replace(['PT ', ' (Persero)', ' Tbk'], '', $s->name) }}</span>
+                </span>
+            </button>
+        @endforeach
+    </div>
 
     {{-- ===================== Nama bank + logo + badge model aktif + ekspor ===================== --}}
     <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-        @unless ($ready)
-            <x-skeleton class="h-12 w-80" />
-        @else
-            <div class="flex flex-wrap items-center gap-3">
-                @if ($this->stock->logoPath())
-                    <div class="flex h-12 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 shadow-xs">
-                        <img src="{{ asset($this->stock->logoPath()) }}" alt="Logo {{ $this->stock->ticker }}" class="max-h-8 w-auto max-w-[120px] object-contain">
-                    </div>
-                @endif
-                <div>
-                    <h2 class="font-display text-xl font-extrabold text-ink">
-                        {{ $this->stock->ticker }}
-                        <span class="font-sans text-base font-normal text-slate-600">&mdash; {{ $this->stock->name }}</span>
-                    </h2>
-                    <span class="mt-1 inline-block rounded-full border border-harbor/30 bg-mist px-3 py-0.5 text-xs font-semibold text-ink">
-                        @if ($model)
-                            Model aktif: lookback {{ $lookback }} hari perdagangan{{ $model->isGeneral() ? ' (model general)' : ($model->is_transfer ? ' (transfer)' : '') }}
-                        @else
-                            Belum ada model aktif
-                        @endif
-                    </span>
+        <div class="flex min-w-0 items-center gap-3">
+            @if ($this->stock->logoPath())
+                <div class="flex h-12 w-28 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 shadow-xs">
+                    <img src="{{ asset($this->stock->logoPath()) }}" alt="Logo {{ $this->stock->ticker }}" class="max-h-8 max-w-full object-contain">
                 </div>
+            @endif
+            <div class="min-w-0">
+                <h2 class="font-display text-xl font-extrabold text-ink">
+                    {{ $this->stock->ticker }}
+                    <span class="font-sans text-base font-normal text-slate-600">&mdash; {{ $this->stock->name }}</span>
+                </h2>
+                <span class="mt-1 inline-block rounded-full border border-harbor/30 bg-mist px-3 py-0.5 text-xs font-semibold text-ink">
+                    @if ($model)
+                        Model aktif: lookback {{ $lookback }} hari perdagangan{{ $model->isGeneral() ? ' (model general)' : ($model->is_transfer ? ' (transfer)' : '') }}
+                    @else
+                        Belum ada model aktif
+                    @endif
+                </span>
             </div>
-            <div class="flex gap-2">
-                <x-button variant="ghost" :href="route('export.prediction', [$ticker, $lookback, 'csv'])">Unduh CSV</x-button>
-                <x-button variant="ghost" :href="route('export.prediction', [$ticker, $lookback, 'pdf'])">Unduh PDF</x-button>
-            </div>
-        @endunless
+        </div>
+        <div class="flex gap-2">
+            <x-button variant="ghost" :href="route('export.prediction', [$ticker, $lookback, 'csv'])">Unduh CSV</x-button>
+            <x-button variant="ghost" :href="route('export.prediction', [$ticker, $lookback, 'pdf'])">Unduh PDF</x-button>
+        </div>
     </div>
 
-    @if ($ready && $model?->isGeneral())
+    @if ($model?->isGeneral())
         <p class="mt-3 rounded-xl border border-signal/50 bg-amber-50 px-4 py-3 text-sm">
             Model general: satu model berbasis log-return yang dilatih pada BBCA, BBNI, BBRI, dan BMRI, lalu dipakai untuk {{ $ticker }}.
             Harga diproyeksikan dari penutupan terakhir dengan e^r. Model ini belum dievaluasi pada {{ $ticker }}, jadi akurasinya belum diketahui.
         </p>
-    @elseif ($ready && $model?->is_transfer)
+    @elseif ($model?->is_transfer)
         <p class="mt-3 rounded-xl border border-signal/50 bg-amber-50 px-4 py-3 text-sm">
             Model transfer: prediksi memakai model {{ $this->baseLabel }} dengan scaler yang disesuaikan pada harga {{ $ticker }}.
             Model ini belum dilatih dan divalidasi khusus untuk {{ $ticker }}, jadi akurasinya belum diketahui.
         </p>
     @endif
 
-    {{-- ===================== Grafik LSTM: aktual, prediksi, proyeksi ===================== --}}
+    {{-- ===================== Slider horizon proyeksi (di atas grafik) ===================== --}}
+    {{-- Sengaja di luar wadah grafik (wire:ignore) supaya label dan rentang tanggalnya tetap diperbarui Livewire. --}}
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-4" wire:loading.class="opacity-50" wire:target="selectStock">
+        <label for="horizon" class="block text-sm font-medium">
+            Horizon: {{ $horizon }} hari bursa
+            @if ($fc)
+                <span class="font-normal text-slate-600">({{ $fc['rows'][0]['date'] }} s.d. {{ $fc['target']['date'] }})</span>
+            @endif
+        </label>
+        <input id="horizon" type="range" min="1" max="{{ $this::MAX_HORIZON }}" step="1"
+               wire:model.live.debounce.250ms="horizon" @disabled(! $forecastReady)
+               class="mt-2 w-full accent-harbor disabled:opacity-50">
+        <div class="flex justify-between text-xs text-slate-600"><span>1 hari</span><span>{{ $this::MAX_HORIZON }} hari</span></div>
+    </div>
+
+    {{-- ===================== Grafik utama: aktual, prediksi, proyeksi ===================== --}}
     {{-- wire:ignore: Livewire tidak boleh menimpa DOM grafik. Skeleton berada DI ATAS grafik
          dan hilang setelah chart.render() selesai. Garis putus-putus "Proyeksi" diperbarui
          lewat event forecast-updated tanpa menggambar ulang seluruh grafik. --}}
@@ -184,12 +185,30 @@
          x-data="{
             chart: null, chartReady: false, empty: false, base: null, forecast: [],
             actualMap: new Map(), predMap: new Map(), fcMap: new Map(),
+            months: 6,   // rentang awal; proyeksi beberapa hari tidak terlihat bila seluruh riwayat ditampilkan
+            since() {
+                if (! this.months || ! this.base.actual.length) return 0;
+                const d = new Date(this.base.actual[this.base.actual.length - 1][0]);
+                d.setUTCMonth(d.getUTCMonth() - this.months);
+                return d.getTime();
+            },
             seriesList() {
+                const from = this.since();
+                const cut = (data) => data.filter(([t]) => t >= from);
                 return [
-                    { name: 'Harga aktual', data: this.base.actual },
-                    { name: 'Prediksi LSTM', data: this.base.predicted },
+                    { name: 'Harga aktual', data: cut(this.base.actual) },
+                    { name: 'Prediksi', data: cut(this.base.predicted) },
                     { name: 'Proyeksi ke depan', data: this.forecast },
                 ];
+            },
+            marker() {
+                const x = this.base.holdoutStart;
+                return { xaxis: x && x >= this.since() ? [{ x, borderColor: '#0066CC',
+                    label: { text: 'Final holdout', style: { color: '#fff', background: '#0066CC' } } }] : [] };
+            },
+            setRange(months) {
+                this.months = months;
+                if (this.chart) this.chart.updateOptions({ series: this.seriesList(), annotations: this.marker() });
             },
             setForecast(f) {
                 this.forecast = f;
@@ -230,7 +249,7 @@
                             let html = `<div style='padding:8px 10px;font-size:12px;line-height:1.4;min-width:200px'>`;
                             html += `<div style='font-weight:700;color:#051336;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-bottom:4px'>${fmtDate(ts)}</div>`;
                             if (act !== undefined) html += row('#051336', 'Harga aktual', rp(act));
-                            if (pred !== undefined) html += row('#0066CC', 'Prediksi LSTM', rp(pred));
+                            if (pred !== undefined) html += row('#0066CC', 'Prediksi', rp(pred));
                             if (fc !== undefined) html += row('#00C853', 'Proyeksi ke depan', rp(fc));
                             if (act !== undefined && pred !== undefined && act > 0) {
                                 const diff = Math.abs(act - pred);
@@ -245,8 +264,8 @@
                         },
                     },
                     legend: { position: 'top' },
-                    annotations: s.holdoutStart ? { xaxis: [{ x: s.holdoutStart, borderColor: '#0066CC',
-                        label: { text: 'Final holdout', style: { color: '#fff', background: '#0066CC' } } }] } : {},
+                    annotations: this.marker(),
+                    responsive: [{ breakpoint: 640, options: { legend: { position: 'bottom' } } }],
                 });
                 await this.chart.render();
                 this.chartReady = true;   // skeleton hilang HANYA setelah grafik benar-benar tergambar
@@ -256,9 +275,17 @@
          x-on:prediction-loading.window="chartReady = false; forecast = []"
          x-on:prediction-loaded.window="draw($event.detail.series)"
          x-on:forecast-updated.window="setForecast($event.detail.forecast)"
-         class="relative mt-6 min-h-[440px] rounded-2xl border border-slate-200 bg-white p-4">
+         class="relative mt-3 min-h-[508px] rounded-2xl border border-slate-200 bg-white p-4">
 
-        <div x-ref="canvas"></div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Rentang grafik">
+            <template x-for="r in [[3, '3 bulan'], [6, '6 bulan'], [12, '1 tahun'], [0, 'Semua']]" :key="r[0]">
+                <button type="button" x-on:click="setRange(r[0])" x-text="r[1]" :aria-pressed="months === r[0]"
+                        :class="months === r[0] ? 'bg-ink text-white' : 'bg-mist text-ink hover:bg-slate-200'"
+                        class="rounded-lg px-3 py-1.5 text-sm font-semibold btn-fx"></button>
+            </template>
+        </div>
+
+        <div x-ref="canvas" class="mt-2"></div>
 
         <div x-show="! chartReady" x-transition.opacity.duration.200ms class="absolute inset-4 z-10 flex flex-col gap-3 bg-white" aria-busy="true">
             <x-skeleton class="h-6 w-48" />
@@ -271,38 +298,27 @@
         </p>
     </div>
 
-    {{-- ===================== Prediksi hari bursa ke depan (slider horizon) ===================== --}}
-    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5">
+    {{-- ===================== Prediksi hari bursa ke depan ===================== --}}
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5" wire:loading.class="opacity-50" wire:target="selectStock">
         <h2 class="font-display text-xl font-extrabold">Prediksi hari bursa ke depan</h2>
 
-        <div class="mt-4">
-            <label for="horizon" class="block text-sm font-medium">
-                Horizon: {{ $horizon }} hari bursa
-                @if ($fc)
-                    <span class="font-normal text-slate-600">({{ $fc['rows'][0]['date'] }} s.d. {{ $fc['target']['date'] }})</span>
-                @endif
-            </label>
-            <input id="horizon" type="range" min="1" max="20" step="1"
-                   wire:model.live.debounce.250ms="horizon" @disabled(! $forecastReady)
-                   class="mt-2 w-full accent-harbor disabled:opacity-50">
-            <div class="flex justify-between text-xs text-slate-600"><span>1 hari</span><span>20 hari</span></div>
-        </div>
-
-        @if (! $ready || ! $forecastReady)
-            <div class="mt-5 grid gap-4 sm:grid-cols-3" aria-busy="true">
-                @foreach (range(1, 3) as $i)
-                    <div class="rounded-xl border border-slate-200 p-4">
-                        <x-skeleton class="h-4 w-28" />
-                        <x-skeleton class="mt-3 h-8 w-36" />
-                        <x-skeleton class="mt-3 h-3 w-24" />
-                    </div>
-                @endforeach
+        @if (! $forecastReady)
+            {{-- Ukuran kerangka disamakan dengan isi aslinya agar bagian di bawahnya tidak melompat --}}
+            <div aria-busy="true">
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach (range(1, 4) as $i)
+                        <x-skeleton class="h-36 w-full !rounded-xl" />
+                    @endforeach
+                </div>
+                <x-skeleton class="mt-5 h-[298px] w-full !rounded-xl" />
+                <x-skeleton class="mt-3 h-10 w-full" />
             </div>
         @elseif ($fc)
             @php
-                $up = $fc['delta'] >= 0;
-                $tone = $up ? 'text-emerald-600' : 'text-red-600';
-                $sign = $up ? '+' : '-';
+                $flat = round(abs($fc['delta'])) == 0;   // selisih di bawah Rp 1 jangan disebut naik/turun
+                $up = ! $flat && $fc['delta'] > 0;
+                $tone = $flat ? 'text-slate-600' : ($up ? 'text-emerald-600' : 'text-red-600');
+                $sign = $flat ? '' : ($up ? '+' : '-');
                 $evalMape = $model?->holdout_mape ?? $model?->wfv_mape;
                 $evalMae  = $model?->holdout_mae ?? $model?->wfv_mae;
                 $evalAcc  = is_null($evalMape) ? null : max(0, 100 - $evalMape);
@@ -322,18 +338,18 @@
                         @if ($up)
                             <span class="inline-block h-2.5 w-2.5 rounded-full bg-growth" aria-hidden="true"></span>
                         @endif
-                        <span>{{ $up ? 'Naik' : 'Turun' }} Rp {{ $fmt(abs($fc['delta']), 0) }}</span>
+                        <span>{{ $flat ? 'Tetap' : ($up ? 'Naik' : 'Turun') }} Rp {{ $fmt(abs($fc['delta']), 0) }}</span>
                     </div>
                     <div class="mt-1 text-sm font-semibold {{ $tone }}">{{ $sign }}{{ $fmt(abs($fc['pct']), 2) }}%</div>
                 </div>
                 <div class="rounded-xl border border-slate-200 p-4">
-                    <div class="text-sm font-medium text-slate-600">Akurasi model (aktual vs LSTM)</div>
+                    <div class="text-sm font-medium text-slate-600">Akurasi prediksi (1 hari ke depan)</div>
                     <div class="mt-2 font-display text-3xl font-extrabold text-harbor">
                         {{ is_null($evalAcc) ? '-' : $fmt($evalAcc, 2) . '%' }}
                     </div>
                     <div class="mt-1 text-xs text-slate-600">
                         @if (! is_null($evalMape))
-                            MAPE {{ $fmt($evalMape, 2) }}% &middot; MAE Rp {{ $fmt($evalMae, 0) }}
+                            MAPE {{ $fmt($evalMape, 2) }}% &middot; MAE Rp {{ $fmt($evalMae, 0) }} pada masa uji model
                         @else
                             Belum ada data evaluasi
                         @endif
@@ -341,7 +357,7 @@
                 </div>
             </div>
 
-            <div class="mt-5 max-h-64 overflow-auto rounded-xl border border-slate-200">
+            <div class="mt-5 max-h-80 overflow-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left text-sm">
                     <thead class="sticky top-0 bg-mist text-slate-600">
                         <tr>
@@ -373,123 +389,184 @@
         @endif
     </div>
 
-    {{-- ===================== Metrik + tabel model terbaik ===================== --}}
-    <div class="mt-8">
-        @unless ($ready)
-            <x-prediction-skeleton />
-        @else
-            {{-- Skeleton muncul selama request ganti saham --}}
-            <div wire:loading wire:target="selectStock"><x-prediction-skeleton /></div>
+    {{-- ===================== Evaluasi prediksi: prediksi vs harga yang benar-benar terjadi ===================== --}}
+    @php $eval = $this->evaluation; @endphp
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5" wire:loading.class="opacity-50" wire:target="selectStock, evalRange">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <h2 class="font-display text-xl font-extrabold">Evaluasi prediksi</h2>
+                <p class="mt-1 max-w-prose text-sm text-slate-600">
+                    Prediksi dibandingkan dengan harga yang benar-benar terjadi. Tiap baris diprediksi dari data sampai hari sebelumnya,
+                    jadi akurasinya berlaku untuk prediksi 1 hari ke depan.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Jumlah hari yang dievaluasi">
+                @foreach ([7 => '7 hari', 30 => '30 hari', 90 => '90 hari', 0 => 'Semua'] as $days => $label)
+                    <button type="button" wire:click="$set('evalRange', {{ $days }})" aria-pressed="{{ $evalRange === $days ? 'true' : 'false' }}"
+                            @class([
+                                'rounded-lg px-3 py-1.5 text-sm font-semibold btn-fx',
+                                'bg-ink text-white' => $evalRange === $days,
+                                'bg-mist text-ink hover:bg-slate-200' => $evalRange !== $days,
+                            ])>{{ $label }}</button>
+                @endforeach
+            </div>
+        </div>
 
-            <div wire:loading.remove wire:target="selectStock">
-                <div class="grid gap-4 sm:grid-cols-3">
-                    @foreach ([
-                        'MAE (Rp)'  => [$model?->wfv_mae,  $model?->holdout_mae,  2],
-                        'RMSE (Rp)' => [$model?->wfv_rmse, $model?->holdout_rmse, 2],
-                        'MAPE (%)'  => [$model?->wfv_mape, $model?->holdout_mape, 3],
-                    ] as $label => [$wfv, $hold, $dec])
-                        <div class="rounded-2xl border border-slate-200 bg-white p-5">
-                            <div class="text-sm font-medium text-slate-600">{{ $label }}, {{ $wfv !== null ? 'walk-forward' : 'holdout' }}</div>
-                            <div class="mt-2 font-display text-3xl font-extrabold">{{ $fmt($wfv ?? $hold, $dec) }}</div>
-                            <div class="mt-2 text-sm text-slate-600">Final holdout: {{ $fmt($hold, $dec) }}</div>
-                        </div>
-                    @endforeach
+        @if ($eval['rows']->isNotEmpty())
+            <div class="mt-4 grid grid-cols-3 gap-3">
+                <div class="rounded-xl border border-slate-200 p-3 sm:p-4">
+                    <div class="text-xs font-medium text-slate-600 sm:text-sm">Rata-rata akurasi</div>
+                    <div class="mt-1 font-display text-xl font-extrabold text-harbor sm:text-3xl">{{ $fmt($eval['accuracy']) }}%</div>
                 </div>
-
-                @if ($model && is_null($model->wfv_mape) && is_null($model->holdout_mape))
-                    <p class="mt-3 text-sm text-slate-600">Metrik evaluasi belum tersedia untuk model ini{{ ($model->isGeneral() || $model->is_transfer) ? ' (belum dievaluasi pada emiten ini)' : '' }}.</p>
-                @endif
-
-                <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-                    <table class="w-full text-left text-sm">
-                        <caption class="px-5 pt-5 text-left font-display text-lg font-extrabold">Model terbaik untuk {{ $ticker }}</caption>
-                        <thead class="text-slate-600">
-                            <tr>
-                                <th class="px-5 py-3 font-medium">Lookback</th>
-                                <th class="px-5 py-3 font-medium">MAE (Rp)</th>
-                                <th class="px-5 py-3 font-medium">RMSE (Rp)</th>
-                                <th class="px-5 py-3 font-medium">MAPE walk-forward (%)</th>
-                                <th class="px-5 py-3 font-medium">MAPE holdout (%)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($this->models as $lb => $m)
-                                <tr wire:key="row-{{ $lb }}" class="border-t border-slate-100 bg-mist font-semibold">
-                                    <td class="px-5 py-3">{{ $lb }} hari</td>
-                                    <td class="px-5 py-3">{{ $fmt($m->wfv_mae ?? $m->holdout_mae) }}</td>
-                                    <td class="px-5 py-3">{{ $fmt($m->wfv_rmse ?? $m->holdout_rmse) }}</td>
-                                    <td class="px-5 py-3">{{ $fmt($m->wfv_mape ?? $m->holdout_mape, 3) }}</td>
-                                    <td class="px-5 py-3">{{ $fmt($m->holdout_mape, 3) }}</td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="5" class="px-5 py-6 text-center text-slate-600">Belum ada model aktif untuk saham ini.</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                <div class="rounded-xl border border-slate-200 p-3 sm:p-4">
+                    <div class="text-xs font-medium text-slate-600 sm:text-sm">Rata-rata selisih</div>
+                    <div class="mt-1 font-display text-xl font-extrabold sm:text-3xl">Rp {{ $fmt($eval['diff'], 0) }}</div>
                 </div>
-
-                {{-- ===================== Tabel Perbandingan 4 Emiten Perbankan ===================== --}}
-                <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-                    <table class="w-full text-left text-sm">
-                        <caption class="px-5 pt-5 text-left font-display text-lg font-extrabold">Perbandingan model aktif 4 emiten perbankan</caption>
-                        <thead class="text-slate-600">
-                            <tr>
-                                <th class="px-5 py-3 font-medium">Emiten</th>
-                                <th class="px-5 py-3 font-medium">Lookback</th>
-                                <th class="px-5 py-3 font-medium">MAE (Rp)</th>
-                                <th class="px-5 py-3 font-medium">RMSE (Rp)</th>
-                                <th class="px-5 py-3 font-medium">MAPE walk-forward (%)</th>
-                                <th class="px-5 py-3 font-medium">MAPE holdout (%)</th>
-                                <th class="px-5 py-3"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($this->stocks as $s)
-                                @php
-                                    $best = $s->models->first();
-                                    $isCurrent = $s->ticker === $ticker;
-                                @endphp
-                                <tr wire:key="cmp-{{ $s->ticker }}" @class(['border-t border-slate-100 transition-colors', 'bg-mist/80 font-semibold' => $isCurrent, 'hover:bg-slate-50' => ! $isCurrent])>
-                                    <td class="px-5 py-3">
-                                        <div class="flex items-center gap-3">
-                                            @if ($s->logoPath())
-                                                <span class="flex h-8 w-14 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white px-1.5 py-1">
-                                                    <img src="{{ asset($s->logoPath()) }}" alt="Logo {{ $s->ticker }}" class="max-h-5 w-auto object-contain">
-                                                </span>
-                                            @endif
-                                            <div>
-                                                <div class="font-display font-extrabold text-ink">{{ $s->ticker }}</div>
-                                                <div class="text-xs font-normal text-slate-600">{{ $s->name }}</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-5 py-3">{{ $best ? $best->lookback_window . ' hari' : '-' }}</td>
-                                    <td class="px-5 py-3">{{ $best ? $fmt($best->wfv_mae ?? $best->holdout_mae) : '-' }}</td>
-                                    <td class="px-5 py-3">{{ $best ? $fmt($best->wfv_rmse ?? $best->holdout_rmse) : '-' }}</td>
-                                    <td class="px-5 py-3">{{ $best ? $fmt($best->wfv_mape ?? $best->holdout_mape, 3) : '-' }}</td>
-                                    <td class="px-5 py-3">{{ $best ? $fmt($best->holdout_mape, 3) : '-' }}</td>
-                                    <td class="px-5 py-3 text-right">
-                                        @if ($isCurrent)
-                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-growth/25 px-2.5 py-1 text-xs font-bold text-emerald-900">
-                                                <span class="h-1.5 w-1.5 rounded-full bg-growth"></span>
-                                                Aktif
-                                            </span>
-                                        @else
-                                            <button type="button"
-                                                    wire:click="selectStock('{{ $s->ticker }}')"
-                                                    x-on:click="$dispatch('prediction-loading')"
-                                                    class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-harbor transition-colors hover:border-harbor hover:bg-mist">
-                                                Pilih
-                                            </button>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                <div class="rounded-xl border border-slate-200 p-3 sm:p-4">
+                    <div class="text-xs font-medium text-slate-600 sm:text-sm">Hari bursa dinilai</div>
+                    <div class="mt-1 font-display text-xl font-extrabold sm:text-3xl">{{ $eval['rows']->count() }}</div>
                 </div>
             </div>
-        @endunless
+
+            <div class="mt-4 max-h-80 overflow-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="sticky top-0 bg-mist text-slate-600">
+                        <tr>
+                            <th class="px-2 py-2 font-medium sm:px-4">Tanggal</th>
+                            <th class="px-2 py-2 font-medium sm:px-4">Prediksi (Rp)</th>
+                            <th class="px-2 py-2 font-medium sm:px-4">Harga aktual (Rp)</th>
+                            <th class="px-2 py-2 font-medium sm:px-4">Selisih (Rp)</th>
+                            <th class="px-2 py-2 font-medium sm:px-4">Akurasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($eval['rows'] as $row)
+                            <tr wire:key="eval-{{ $row['date'] }}" class="border-t border-slate-100">
+                                <td class="whitespace-nowrap px-2 py-2 sm:px-4">{{ $row['date'] }}</td>
+                                <td class="px-2 py-2 sm:px-4">{{ $fmt($row['predicted'], 0) }}</td>
+                                <td class="px-2 py-2 sm:px-4">{{ $fmt($row['actual'], 0) }}</td>
+                                <td class="px-2 py-2 sm:px-4">{{ $fmt($row['diff'], 0) }}</td>
+                                <td class="px-2 py-2 font-semibold sm:px-4">{{ $fmt($row['accuracy']) }}%</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <p class="mt-4 text-sm text-slate-600">Belum ada hasil evaluasi untuk saham ini.</p>
+        @endif
+    </section>
+
+    {{-- ===================== Metrik + tabel model terbaik ===================== --}}
+    <div class="mt-8" wire:loading.class="opacity-50" wire:target="selectStock">
+        <h2 class="mb-4 font-display text-xl font-extrabold">Detail model <span class="font-sans text-sm font-normal text-slate-600">untuk penilaian teknis</span></h2>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+            @foreach ([
+                'MAE (Rp)'  => [$model?->wfv_mae,  $model?->holdout_mae,  2],
+                'RMSE (Rp)' => [$model?->wfv_rmse, $model?->holdout_rmse, 2],
+                'MAPE (%)'  => [$model?->wfv_mape, $model?->holdout_mape, 3],
+            ] as $label => [$wfv, $hold, $dec])
+                <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <div class="text-sm font-medium text-slate-600">{{ $label }}, {{ $wfv !== null ? 'walk-forward' : 'holdout' }}</div>
+                    <div class="mt-2 font-display text-3xl font-extrabold">{{ $fmt($wfv ?? $hold, $dec) }}</div>
+                    <div class="mt-2 text-sm text-slate-600">Final holdout: {{ $fmt($hold, $dec) }}</div>
+                </div>
+            @endforeach
+        </div>
+
+        @if ($model && is_null($model->wfv_mape) && is_null($model->holdout_mape))
+            <p class="mt-3 text-sm text-slate-600">Metrik evaluasi belum tersedia untuk model ini{{ ($model->isGeneral() || $model->is_transfer) ? ' (belum dievaluasi pada emiten ini)' : '' }}.</p>
+        @endif
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table class="w-full text-left text-sm">
+                <caption class="px-5 pt-5 text-left font-display text-lg font-extrabold">Model terbaik untuk {{ $ticker }}</caption>
+                <thead class="text-slate-600">
+                    <tr>
+                        <th class="px-5 py-3 font-medium">Lookback</th>
+                        <th class="px-5 py-3 font-medium">MAE (Rp)</th>
+                        <th class="px-5 py-3 font-medium">RMSE (Rp)</th>
+                        <th class="px-5 py-3 font-medium">MAPE walk-forward (%)</th>
+                        <th class="px-5 py-3 font-medium">MAPE holdout (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($this->models as $lb => $m)
+                        <tr wire:key="row-{{ $lb }}" class="border-t border-slate-100 bg-mist font-semibold">
+                            <td class="px-5 py-3">{{ $lb }} hari</td>
+                            <td class="px-5 py-3">{{ $fmt($m->wfv_mae ?? $m->holdout_mae) }}</td>
+                            <td class="px-5 py-3">{{ $fmt($m->wfv_rmse ?? $m->holdout_rmse) }}</td>
+                            <td class="px-5 py-3">{{ $fmt($m->wfv_mape ?? $m->holdout_mape, 3) }}</td>
+                            <td class="px-5 py-3">{{ $fmt($m->holdout_mape, 3) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="px-5 py-6 text-center text-slate-600">Belum ada model aktif untuk saham ini.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        {{-- ===================== Tabel Perbandingan 4 Emiten Perbankan ===================== --}}
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table class="w-full text-left text-sm">
+                <caption class="px-5 pt-5 text-left font-display text-lg font-extrabold">Perbandingan model aktif 4 emiten perbankan</caption>
+                <thead class="text-slate-600">
+                    <tr>
+                        <th class="px-5 py-3 font-medium">Emiten</th>
+                        <th class="px-5 py-3 font-medium">Lookback</th>
+                        <th class="px-5 py-3 font-medium">MAE (Rp)</th>
+                        <th class="px-5 py-3 font-medium">RMSE (Rp)</th>
+                        <th class="px-5 py-3 font-medium">MAPE walk-forward (%)</th>
+                        <th class="px-5 py-3 font-medium">MAPE holdout (%)</th>
+                        <th class="px-5 py-3"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($this->stocks as $s)
+                        @php
+                            $best = $s->models->first();
+                            $isCurrent = $s->ticker === $ticker;
+                        @endphp
+                        <tr wire:key="cmp-{{ $s->ticker }}" @class(['border-t border-slate-100 transition-colors', 'bg-mist/80 font-semibold' => $isCurrent, 'hover:bg-slate-50' => ! $isCurrent])>
+                            <td class="px-5 py-3">
+                                <div class="flex items-center gap-3">
+                                    @if ($s->logoPath())
+                                        <span class="flex h-8 w-14 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white px-1.5 py-1">
+                                            <img src="{{ asset($s->logoPath()) }}" alt="Logo {{ $s->ticker }}" class="max-h-5 w-auto object-contain">
+                                        </span>
+                                    @endif
+                                    <div>
+                                        <div class="font-display font-extrabold text-ink">{{ $s->ticker }}</div>
+                                        <div class="text-xs font-normal text-slate-600">{{ $s->name }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-5 py-3">{{ $best ? $best->lookback_window . ' hari' : '-' }}</td>
+                            <td class="px-5 py-3">{{ $best ? $fmt($best->wfv_mae ?? $best->holdout_mae) : '-' }}</td>
+                            <td class="px-5 py-3">{{ $best ? $fmt($best->wfv_rmse ?? $best->holdout_rmse) : '-' }}</td>
+                            <td class="px-5 py-3">{{ $best ? $fmt($best->wfv_mape ?? $best->holdout_mape, 3) : '-' }}</td>
+                            <td class="px-5 py-3">{{ $best ? $fmt($best->holdout_mape, 3) : '-' }}</td>
+                            <td class="px-5 py-3 text-right">
+                                @if ($isCurrent)
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-growth/25 px-2.5 py-1 text-xs font-bold text-emerald-900">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-growth"></span>
+                                        Aktif
+                                    </span>
+                                @else
+                                    <button type="button"
+                                            wire:click="selectStock('{{ $s->ticker }}')"
+                                            x-on:click="$dispatch('prediction-loading')"
+                                            class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-harbor transition-colors hover:border-harbor hover:bg-mist">
+                                        Pilih
+                                    </button>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 
     {{-- ===================== Analisa Teknikal ===================== --}}

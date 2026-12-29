@@ -41,7 +41,7 @@ class ImportOhlcv extends Command
         'open'   => ['open', 'open_price', 'pembukaan'],
         'high'   => ['high', 'high_price', 'tertinggi'],
         'low'    => ['low', 'low_price', 'terendah'],
-        'close'  => ['close', 'close_price', 'penutupan'],   // sengaja BUKAN adj_close
+        'close'  => ['close', 'close_price', 'penutupan'],   // harus sudah adjusted (auto_adjust=True), sama dengan data latih
         'volume' => ['volume', 'vol'],
     ];
 
@@ -125,7 +125,11 @@ class ImportOhlcv extends Command
             StockPrice::upsert($chunk, ['stock_id', 'date'], ['open', 'high', 'low', 'close', 'volume', 'updated_at']);
         }
 
-        // Sanity check: Close harus sama dengan harga yang dipakai notebook (bukan Adj Close)
+        $agg = DB::table('stock_prices')->where('stock_id', $stock->id)
+            ->selectRaw('MIN(date) as d1, MAX(date) as d2, COUNT(*) as n')->first();
+        $stock->update(['data_start_date' => $agg->d1, 'data_end_date' => $agg->d2, 'total_observations' => $agg->n]);
+
+        // Sanity check: Close harus sama dengan harga yang dipakai notebook (yfinance adjusted)
         $join = fn ($q) => $q->join('predictions as pr', fn ($j) => $j->on('pr.stock_id', '=', 'p.stock_id')->on('pr.date', '=', 'p.date'))
             ->where('p.stock_id', $stock->id)->whereNotNull('pr.actual_price');
         $total = $join(DB::table('stock_prices as p'))->count();

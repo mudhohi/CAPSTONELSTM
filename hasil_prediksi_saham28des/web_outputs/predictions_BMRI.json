@@ -1,0 +1,2402 @@
+[
+  {
+    "Date": "2025-12-24",
+    "Actual_Close": 4477.84,
+    "Predicted_Close": 4481.92,
+    "Error_Rp": 4.08,
+    "Error_Pct": 0.091,
+    "Point_Accuracy_Pct": 99.909,
+    "Direction_Correct": null,
+    "Naive_Close": 4477.84
+  },
+  {
+    "Date": "2025-12-29",
+    "Actual_Close": 4500.01,
+    "Predicted_Close": 4482.12,
+    "Error_Rp": -17.89,
+    "Error_Pct": -0.3976,
+    "Point_Accuracy_Pct": 99.6024,
+    "Direction_Correct": true,
+    "Naive_Close": 4477.84
+  },
+  {
+    "Date": "2025-12-30",
+    "Actual_Close": 4522.18,
+    "Predicted_Close": 4502.52,
+    "Error_Rp": -19.66,
+    "Error_Pct": -0.4348,
+    "Point_Accuracy_Pct": 99.5652,
+    "Direction_Correct": true,
+    "Naive_Close": 4500.01
+  },
+  {
+    "Date": "2026-01-02",
+    "Actual_Close": 4500.01,
+    "Predicted_Close": 4522.22,
+    "Error_Rp": 22.21,
+    "Error_Pct": 0.4935,
+    "Point_Accuracy_Pct": 99.5065,
+    "Direction_Correct": false,
+    "Naive_Close": 4522.18
+  },
+  {
+    "Date": "2026-01-05",
+    "Actual_Close": 4477.84,
+    "Predicted_Close": 4502.7,
+    "Error_Rp": 24.85,
+    "Error_Pct": 0.5551,
+    "Point_Accuracy_Pct": 99.4449,
+    "Direction_Correct": false,
+    "Naive_Close": 4500.01
+  },
+  {
+    "Date": "2026-01-06",
+    "Actual_Close": 4414.52,
+    "Predicted_Close": 4481.71,
+    "Error_Rp": 67.19,
+    "Error_Pct": 1.5219,
+    "Point_Accuracy_Pct": 98.4781,
+    "Direction_Correct": false,
+    "Naive_Close": 4477.84
+  },
+  {
+    "Date": "2026-01-07",
+    "Actual_Close": 4351.2,
+    "Predicted_Close": 4422.49,
+    "Error_Rp": 71.29,
+    "Error_Pct": 1.6384,
+    "Point_Accuracy_Pct": 98.3616,
+    "Direction_Correct": false,
+    "Naive_Close": 4414.52
+  },
+  {
+    "Date": "2026-01-08",
+    "Actual_Close": 4351.2,
+    "Predicted_Close": 4364.05,
+    "Error_Rp": 12.86,
+    "Error_Pct": 0.2955,
+    "Point_Accuracy_Pct": 99.7045,
+    "Direction_Correct": null,
+    "Naive_Close": 4351.2
+  },
+  {
+    "Date": "2026-01-09",
+    "Actual_Close": 4305.97,
+    "Predicted_Close": 4367.95,
+    "Error_Rp": 61.99,
+    "Error_Pct": 1.4396,
+    "Point_Accuracy_Pct": 98.5604,
+    "Direction_Correct": false,
+    "Naive_Close": 4351.2
+  },
+  {
+    "Date": "2026-01-12",
+    "Actual_Close": 4315.01,
+    "Predicted_Close": 4327.31,
+    "Error_Rp": 12.3,
+    "Error_Pct": 0.285,
+    "Point_Accuracy_Pct": 99.715,
+    "Direction_Correct": true,
+    "Naive_Close": 4305.97
+  },
+  {
+    "Date": "2026-01-13",
+    "Actual_Close": 4360.24,
+    "Predicted_Close": 4335.52,
+    "Error_Rp": -24.72,
+    "Error_Pct": -0.567,
+    "Point_Accuracy_Pct": 99.433,
+    "Direction_Correct": true,
+    "Naive_Close": 4315.01
+  },
+  {
+    "Date": "2026-01-14",
+    "Actual_Close": 4378.33,
+    "Predicted_Close": 4377.25,
+    "Error_Rp": -1.08,
+    "Error_Pct": -0.0248,
+    "Point_Accuracy_Pct": 99.9752,
+    "Direction_Correct": true,
+    "Naive_Close": 4360.24
+  },
+  {
+    "Date": "2026-01-15",
+    "Actual_Close": 4514.03,
+    "Predicted_Close": 4391.22,
+    "Error_Rp": -122.8,
+    "Error_Pct": -2.7205,
+    "Point_Accuracy_Pct": 97.2795,
+    "Direction_Correct": true,
+    "Naive_Close": 4378.33
+  },
+  {
+    "Date": "2026-01-19",
+    "Actual_Close": 4523.07,
+    "Predicted_Close": 4503.37,
+    "Error_Rp": -19.7,
+    "Error_Pct": -0.4357,
+    "Point_Accuracy_Pct": 99.5643,
+    "Direction_Correct": false,
+    "Naive_Close": 4514.03
+  },
+  {
+    "Date": "2026-01-20",
+    "Actual_Close": 4545.69,
+    "Predicted_Close": 4512.87,
+    "Error_Rp": -32.82,
+    "Error_Pct": -0.722,
+    "Point_Accuracy_Pct": 99.278,
+    "Direction_Correct": false,
+    "Naive_Close": 4523.07
+  },
+  {
+    "Date": "2026-01-21",
+    "Actual_Close": 4514.03,
+    "Predicted_Close": 4536.82,
+    "Error_Rp": 22.79,
+    "Error_Pct": 0.5049,
+    "Point_Accuracy_Pct": 99.4951,
+    "Direction_Correct": true,
+    "Naive_Close": 4545.69
+  },
+  {
+    "Date": "2026-01-22",
+    "Actual_Close": 4504.98,
+    "Predicted_Close": 4509.36,
+    "Error_Rp": 4.38,
+    "Error_Pct": 0.0972,
+    "Point_Accuracy_Pct": 99.9028,
+    "Direction_Correct": true,
+    "Naive_Close": 4514.03
+  },
+  {
+    "Date": "2026-01-23",
+    "Actual_Close": 4514.03,
+    "Predicted_Close": 4502.39,
+    "Error_Rp": -11.63,
+    "Error_Pct": -0.2577,
+    "Point_Accuracy_Pct": 99.7423,
+    "Direction_Correct": false,
+    "Naive_Close": 4504.98
+  },
+  {
+    "Date": "2026-01-26",
+    "Actual_Close": 4441.66,
+    "Predicted_Close": 4513.67,
+    "Error_Rp": 72.01,
+    "Error_Pct": 1.6212,
+    "Point_Accuracy_Pct": 98.3788,
+    "Direction_Correct": true,
+    "Naive_Close": 4514.03
+  },
+  {
+    "Date": "2026-01-27",
+    "Actual_Close": 4351.2,
+    "Predicted_Close": 4441.91,
+    "Error_Rp": 90.71,
+    "Error_Pct": 2.0847,
+    "Point_Accuracy_Pct": 97.9153,
+    "Direction_Correct": false,
+    "Naive_Close": 4441.66
+  },
+  {
+    "Date": "2026-01-28",
+    "Actual_Close": 4125.04,
+    "Predicted_Close": 4356.63,
+    "Error_Rp": 231.59,
+    "Error_Pct": 5.6142,
+    "Point_Accuracy_Pct": 94.3858,
+    "Direction_Correct": false,
+    "Naive_Close": 4351.2
+  },
+  {
+    "Date": "2026-01-29",
+    "Actual_Close": 4188.37,
+    "Predicted_Close": 4136.77,
+    "Error_Rp": -51.6,
+    "Error_Pct": -1.232,
+    "Point_Accuracy_Pct": 98.768,
+    "Direction_Correct": true,
+    "Naive_Close": 4125.04
+  },
+  {
+    "Date": "2026-01-30",
+    "Actual_Close": 4360.24,
+    "Predicted_Close": 4208.17,
+    "Error_Rp": -152.07,
+    "Error_Pct": -3.4877,
+    "Point_Accuracy_Pct": 96.5123,
+    "Direction_Correct": true,
+    "Naive_Close": 4188.37
+  },
+  {
+    "Date": "2026-02-02",
+    "Actual_Close": 4342.15,
+    "Predicted_Close": 4380.95,
+    "Error_Rp": 38.8,
+    "Error_Pct": 0.8936,
+    "Point_Accuracy_Pct": 99.1064,
+    "Direction_Correct": false,
+    "Naive_Close": 4360.24
+  },
+  {
+    "Date": "2026-02-03",
+    "Actual_Close": 4369.29,
+    "Predicted_Close": 4364.74,
+    "Error_Rp": -4.55,
+    "Error_Pct": -0.1042,
+    "Point_Accuracy_Pct": 99.8958,
+    "Direction_Correct": true,
+    "Naive_Close": 4342.15
+  },
+  {
+    "Date": "2026-02-04",
+    "Actual_Close": 4523.07,
+    "Predicted_Close": 4389.2,
+    "Error_Rp": -133.87,
+    "Error_Pct": -2.9598,
+    "Point_Accuracy_Pct": 97.0402,
+    "Direction_Correct": true,
+    "Naive_Close": 4369.29
+  },
+  {
+    "Date": "2026-02-05",
+    "Actual_Close": 4568.3,
+    "Predicted_Close": 4529.58,
+    "Error_Rp": -38.73,
+    "Error_Pct": -0.8478,
+    "Point_Accuracy_Pct": 99.1522,
+    "Direction_Correct": true,
+    "Naive_Close": 4523.07
+  },
+  {
+    "Date": "2026-02-06",
+    "Actual_Close": 4568.3,
+    "Predicted_Close": 4564.81,
+    "Error_Rp": -3.49,
+    "Error_Pct": -0.0765,
+    "Point_Accuracy_Pct": 99.9235,
+    "Direction_Correct": null,
+    "Naive_Close": 4568.3
+  },
+  {
+    "Date": "2026-02-09",
+    "Actual_Close": 4523.07,
+    "Predicted_Close": 4559.37,
+    "Error_Rp": 36.29,
+    "Error_Pct": 0.8024,
+    "Point_Accuracy_Pct": 99.1976,
+    "Direction_Correct": true,
+    "Naive_Close": 4568.3
+  },
+  {
+    "Date": "2026-02-10",
+    "Actual_Close": 4613.53,
+    "Predicted_Close": 4519.05,
+    "Error_Rp": -94.49,
+    "Error_Pct": -2.048,
+    "Point_Accuracy_Pct": 97.952,
+    "Direction_Correct": false,
+    "Naive_Close": 4523.07
+  },
+  {
+    "Date": "2026-02-11",
+    "Actual_Close": 4545.69,
+    "Predicted_Close": 4604.74,
+    "Error_Rp": 59.05,
+    "Error_Pct": 1.299,
+    "Point_Accuracy_Pct": 98.701,
+    "Direction_Correct": true,
+    "Naive_Close": 4613.53
+  },
+  {
+    "Date": "2026-02-12",
+    "Actual_Close": 4590.92,
+    "Predicted_Close": 4541.02,
+    "Error_Rp": -49.9,
+    "Error_Pct": -1.0869,
+    "Point_Accuracy_Pct": 98.9131,
+    "Direction_Correct": false,
+    "Naive_Close": 4545.69
+  },
+  {
+    "Date": "2026-02-13",
+    "Actual_Close": 4590.92,
+    "Predicted_Close": 4585.69,
+    "Error_Rp": -5.23,
+    "Error_Pct": -0.1139,
+    "Point_Accuracy_Pct": 99.8861,
+    "Direction_Correct": null,
+    "Naive_Close": 4590.92
+  },
+  {
+    "Date": "2026-02-18",
+    "Actual_Close": 4771.84,
+    "Predicted_Close": 4584.55,
+    "Error_Rp": -187.29,
+    "Error_Pct": -3.925,
+    "Point_Accuracy_Pct": 96.075,
+    "Direction_Correct": false,
+    "Naive_Close": 4590.92
+  },
+  {
+    "Date": "2026-02-19",
+    "Actual_Close": 4590.92,
+    "Predicted_Close": 4756.69,
+    "Error_Rp": 165.77,
+    "Error_Pct": 3.6109,
+    "Point_Accuracy_Pct": 96.3891,
+    "Direction_Correct": true,
+    "Naive_Close": 4771.84
+  },
+  {
+    "Date": "2026-02-20",
+    "Actual_Close": 4636.15,
+    "Predicted_Close": 4587.28,
+    "Error_Rp": -48.87,
+    "Error_Pct": -1.0542,
+    "Point_Accuracy_Pct": 98.9458,
+    "Direction_Correct": false,
+    "Naive_Close": 4590.92
+  },
+  {
+    "Date": "2026-02-23",
+    "Actual_Close": 4771.84,
+    "Predicted_Close": 4634.44,
+    "Error_Rp": -137.41,
+    "Error_Pct": -2.8795,
+    "Point_Accuracy_Pct": 97.1205,
+    "Direction_Correct": false,
+    "Naive_Close": 4636.15
+  },
+  {
+    "Date": "2026-02-24",
+    "Actual_Close": 4862.3,
+    "Predicted_Close": 4763.42,
+    "Error_Rp": -98.88,
+    "Error_Pct": -2.0337,
+    "Point_Accuracy_Pct": 97.9663,
+    "Direction_Correct": false,
+    "Naive_Close": 4771.84
+  },
+  {
+    "Date": "2026-02-25",
+    "Actual_Close": 4794.46,
+    "Predicted_Close": 4848.28,
+    "Error_Rp": 53.83,
+    "Error_Pct": 1.1227,
+    "Point_Accuracy_Pct": 98.8773,
+    "Direction_Correct": true,
+    "Naive_Close": 4862.3
+  },
+  {
+    "Date": "2026-02-26",
+    "Actual_Close": 4817.07,
+    "Predicted_Close": 4786.92,
+    "Error_Rp": -30.15,
+    "Error_Pct": -0.626,
+    "Point_Accuracy_Pct": 99.374,
+    "Direction_Correct": false,
+    "Naive_Close": 4794.46
+  },
+  {
+    "Date": "2026-02-27",
+    "Actual_Close": 4771.84,
+    "Predicted_Close": 4811.99,
+    "Error_Rp": 40.14,
+    "Error_Pct": 0.8413,
+    "Point_Accuracy_Pct": 99.1587,
+    "Direction_Correct": true,
+    "Naive_Close": 4817.07
+  },
+  {
+    "Date": "2026-03-02",
+    "Actual_Close": 4590.92,
+    "Predicted_Close": 4766.59,
+    "Error_Rp": 175.67,
+    "Error_Pct": 3.8265,
+    "Point_Accuracy_Pct": 96.1735,
+    "Direction_Correct": true,
+    "Naive_Close": 4771.84
+  },
+  {
+    "Date": "2026-03-03",
+    "Actual_Close": 4613.53,
+    "Predicted_Close": 4590.82,
+    "Error_Rp": -22.71,
+    "Error_Pct": -0.4922,
+    "Point_Accuracy_Pct": 99.5078,
+    "Direction_Correct": false,
+    "Naive_Close": 4590.92
+  },
+  {
+    "Date": "2026-03-04",
+    "Actual_Close": 4504.98,
+    "Predicted_Close": 4616.19,
+    "Error_Rp": 111.21,
+    "Error_Pct": 2.4685,
+    "Point_Accuracy_Pct": 97.5315,
+    "Direction_Correct": false,
+    "Naive_Close": 4613.53
+  },
+  {
+    "Date": "2026-03-05",
+    "Actual_Close": 4636.15,
+    "Predicted_Close": 4510.34,
+    "Error_Rp": -125.81,
+    "Error_Pct": -2.7137,
+    "Point_Accuracy_Pct": 97.2863,
+    "Direction_Correct": true,
+    "Naive_Close": 4504.98
+  },
+  {
+    "Date": "2026-03-06",
+    "Actual_Close": 4504.98,
+    "Predicted_Close": 4639.98,
+    "Error_Rp": 135.0,
+    "Error_Pct": 2.9967,
+    "Point_Accuracy_Pct": 97.0033,
+    "Direction_Correct": false,
+    "Naive_Close": 4636.15
+  },
+  {
+    "Date": "2026-03-09",
+    "Actual_Close": 4360.24,
+    "Predicted_Close": 4514.87,
+    "Error_Rp": 154.63,
+    "Error_Pct": 3.5464,
+    "Point_Accuracy_Pct": 96.4536,
+    "Direction_Correct": false,
+    "Naive_Close": 4504.98
+  },
+  {
+    "Date": "2026-03-10",
+    "Actual_Close": 4441.66,
+    "Predicted_Close": 4375.77,
+    "Error_Rp": -65.88,
+    "Error_Pct": -1.4833,
+    "Point_Accuracy_Pct": 98.5167,
+    "Direction_Correct": true,
+    "Naive_Close": 4360.24
+  },
+  {
+    "Date": "2026-03-11",
+    "Actual_Close": 4414.52,
+    "Predicted_Close": 4458.05,
+    "Error_Rp": 43.53,
+    "Error_Pct": 0.9861,
+    "Point_Accuracy_Pct": 99.0139,
+    "Direction_Correct": false,
+    "Naive_Close": 4441.66
+  },
+  {
+    "Date": "2026-03-12",
+    "Actual_Close": 4486.89,
+    "Predicted_Close": 4433.69,
+    "Error_Rp": -53.2,
+    "Error_Pct": -1.1856,
+    "Point_Accuracy_Pct": 98.8144,
+    "Direction_Correct": true,
+    "Naive_Close": 4414.52
+  },
+  {
+    "Date": "2026-03-13",
+    "Actual_Close": 4296.92,
+    "Predicted_Close": 4494.17,
+    "Error_Rp": 197.25,
+    "Error_Pct": 4.5906,
+    "Point_Accuracy_Pct": 95.4094,
+    "Direction_Correct": false,
+    "Naive_Close": 4486.89
+  },
+  {
+    "Date": "2026-03-16",
+    "Actual_Close": 4251.69,
+    "Predicted_Close": 4315.0,
+    "Error_Rp": 63.31,
+    "Error_Pct": 1.489,
+    "Point_Accuracy_Pct": 98.511,
+    "Direction_Correct": false,
+    "Naive_Close": 4296.92
+  },
+  {
+    "Date": "2026-03-17",
+    "Actual_Close": 4278.83,
+    "Predicted_Close": 4275.51,
+    "Error_Rp": -3.32,
+    "Error_Pct": -0.0776,
+    "Point_Accuracy_Pct": 99.9224,
+    "Direction_Correct": true,
+    "Naive_Close": 4251.69
+  },
+  {
+    "Date": "2026-03-25",
+    "Actual_Close": 4495.93,
+    "Predicted_Close": 4302.36,
+    "Error_Rp": -193.57,
+    "Error_Pct": -4.3055,
+    "Point_Accuracy_Pct": 95.6945,
+    "Direction_Correct": true,
+    "Naive_Close": 4278.83
+  },
+  {
+    "Date": "2026-03-26",
+    "Actual_Close": 4378.33,
+    "Predicted_Close": 4493.45,
+    "Error_Rp": 115.12,
+    "Error_Pct": 2.6292,
+    "Point_Accuracy_Pct": 97.3708,
+    "Direction_Correct": true,
+    "Naive_Close": 4495.93
+  },
+  {
+    "Date": "2026-03-27",
+    "Actual_Close": 4305.97,
+    "Predicted_Close": 4379.35,
+    "Error_Rp": 73.39,
+    "Error_Pct": 1.7043,
+    "Point_Accuracy_Pct": 98.2957,
+    "Direction_Correct": false,
+    "Naive_Close": 4378.33
+  },
+  {
+    "Date": "2026-03-30",
+    "Actual_Close": 4251.69,
+    "Predicted_Close": 4309.95,
+    "Error_Rp": 58.26,
+    "Error_Pct": 1.3702,
+    "Point_Accuracy_Pct": 98.6298,
+    "Direction_Correct": false,
+    "Naive_Close": 4305.97
+  },
+  {
+    "Date": "2026-03-31",
+    "Actual_Close": 4269.78,
+    "Predicted_Close": 4257.79,
+    "Error_Rp": -11.99,
+    "Error_Pct": -0.2809,
+    "Point_Accuracy_Pct": 99.7191,
+    "Direction_Correct": true,
+    "Naive_Close": 4251.69
+  },
+  {
+    "Date": "2026-04-01",
+    "Actual_Close": 4269.78,
+    "Predicted_Close": 4275.74,
+    "Error_Rp": 5.96,
+    "Error_Pct": 0.1396,
+    "Point_Accuracy_Pct": 99.8604,
+    "Direction_Correct": null,
+    "Naive_Close": 4269.78
+  },
+  {
+    "Date": "2026-04-02",
+    "Actual_Close": 4206.46,
+    "Predicted_Close": 4277.76,
+    "Error_Rp": 71.3,
+    "Error_Pct": 1.6951,
+    "Point_Accuracy_Pct": 98.3049,
+    "Direction_Correct": false,
+    "Naive_Close": 4269.78
+  },
+  {
+    "Date": "2026-04-06",
+    "Actual_Close": 4170.27,
+    "Predicted_Close": 4218.91,
+    "Error_Rp": 48.64,
+    "Error_Pct": 1.1663,
+    "Point_Accuracy_Pct": 98.8337,
+    "Direction_Correct": false,
+    "Naive_Close": 4206.46
+  },
+  {
+    "Date": "2026-04-07",
+    "Actual_Close": 4079.81,
+    "Predicted_Close": 4183.61,
+    "Error_Rp": 103.8,
+    "Error_Pct": 2.5442,
+    "Point_Accuracy_Pct": 97.4558,
+    "Direction_Correct": false,
+    "Naive_Close": 4170.27
+  },
+  {
+    "Date": "2026-04-08",
+    "Actual_Close": 4224.55,
+    "Predicted_Close": 4100.88,
+    "Error_Rp": -123.67,
+    "Error_Pct": -2.9274,
+    "Point_Accuracy_Pct": 97.0726,
+    "Direction_Correct": true,
+    "Naive_Close": 4079.81
+  },
+  {
+    "Date": "2026-04-09",
+    "Actual_Close": 4134.09,
+    "Predicted_Close": 4234.36,
+    "Error_Rp": 100.28,
+    "Error_Pct": 2.4256,
+    "Point_Accuracy_Pct": 97.5744,
+    "Direction_Correct": false,
+    "Naive_Close": 4224.55
+  },
+  {
+    "Date": "2026-04-10",
+    "Actual_Close": 4224.55,
+    "Predicted_Close": 4148.9,
+    "Error_Rp": -75.65,
+    "Error_Pct": -1.7906,
+    "Point_Accuracy_Pct": 98.2094,
+    "Direction_Correct": true,
+    "Naive_Close": 4134.09
+  },
+  {
+    "Date": "2026-04-13",
+    "Actual_Close": 4161.23,
+    "Predicted_Close": 4222.27,
+    "Error_Rp": 61.05,
+    "Error_Pct": 1.467,
+    "Point_Accuracy_Pct": 98.533,
+    "Direction_Correct": true,
+    "Naive_Close": 4224.55
+  },
+  {
+    "Date": "2026-04-14",
+    "Actual_Close": 4260.73,
+    "Predicted_Close": 4160.85,
+    "Error_Rp": -99.89,
+    "Error_Pct": -2.3444,
+    "Point_Accuracy_Pct": 97.6556,
+    "Direction_Correct": false,
+    "Naive_Close": 4161.23
+  },
+  {
+    "Date": "2026-04-15",
+    "Actual_Close": 4206.46,
+    "Predicted_Close": 4246.27,
+    "Error_Rp": 39.81,
+    "Error_Pct": 0.9465,
+    "Point_Accuracy_Pct": 99.0535,
+    "Direction_Correct": true,
+    "Naive_Close": 4260.73
+  },
+  {
+    "Date": "2026-04-16",
+    "Actual_Close": 4197.41,
+    "Predicted_Close": 4199.88,
+    "Error_Rp": 2.47,
+    "Error_Pct": 0.0587,
+    "Point_Accuracy_Pct": 99.9413,
+    "Direction_Correct": true,
+    "Naive_Close": 4206.46
+  },
+  {
+    "Date": "2026-04-17",
+    "Actual_Close": 4179.32,
+    "Predicted_Close": 4193.0,
+    "Error_Rp": 13.68,
+    "Error_Pct": 0.3274,
+    "Point_Accuracy_Pct": 99.6726,
+    "Direction_Correct": true,
+    "Naive_Close": 4197.41
+  },
+  {
+    "Date": "2026-04-20",
+    "Actual_Close": 4179.32,
+    "Predicted_Close": 4179.79,
+    "Error_Rp": 0.47,
+    "Error_Pct": 0.0112,
+    "Point_Accuracy_Pct": 99.9888,
+    "Direction_Correct": null,
+    "Naive_Close": 4179.32
+  },
+  {
+    "Date": "2026-04-21",
+    "Actual_Close": 4251.69,
+    "Predicted_Close": 4181.12,
+    "Error_Rp": -70.56,
+    "Error_Pct": -1.6597,
+    "Point_Accuracy_Pct": 98.3403,
+    "Direction_Correct": true,
+    "Naive_Close": 4179.32
+  },
+  {
+    "Date": "2026-04-22",
+    "Actual_Close": 4296.92,
+    "Predicted_Close": 4241.16,
+    "Error_Rp": -55.76,
+    "Error_Pct": -1.2977,
+    "Point_Accuracy_Pct": 98.7023,
+    "Direction_Correct": false,
+    "Naive_Close": 4251.69
+  },
+  {
+    "Date": "2026-04-23",
+    "Actual_Close": 4188.37,
+    "Predicted_Close": 4280.03,
+    "Error_Rp": 91.67,
+    "Error_Pct": 2.1886,
+    "Point_Accuracy_Pct": 97.8114,
+    "Direction_Correct": true,
+    "Naive_Close": 4296.92
+  },
+  {
+    "Date": "2026-04-24",
+    "Actual_Close": 4070.77,
+    "Predicted_Close": 4184.73,
+    "Error_Rp": 113.97,
+    "Error_Pct": 2.7996,
+    "Point_Accuracy_Pct": 97.2004,
+    "Direction_Correct": true,
+    "Naive_Close": 4188.37
+  },
+  {
+    "Date": "2026-04-27",
+    "Actual_Close": 3980.3,
+    "Predicted_Close": 4083.53,
+    "Error_Rp": 103.22,
+    "Error_Pct": 2.5934,
+    "Point_Accuracy_Pct": 97.4066,
+    "Direction_Correct": false,
+    "Naive_Close": 4070.77
+  },
+  {
+    "Date": "2026-04-28",
+    "Actual_Close": 4007.44,
+    "Predicted_Close": 4003.16,
+    "Error_Rp": -4.28,
+    "Error_Pct": -0.1068,
+    "Point_Accuracy_Pct": 99.8932,
+    "Direction_Correct": true,
+    "Naive_Close": 3980.3
+  },
+  {
+    "Date": "2026-04-29",
+    "Actual_Close": 4007.44,
+    "Predicted_Close": 4031.84,
+    "Error_Rp": 24.4,
+    "Error_Pct": 0.6088,
+    "Point_Accuracy_Pct": 99.3912,
+    "Direction_Correct": null,
+    "Naive_Close": 4007.44
+  },
+  {
+    "Date": "2026-04-30",
+    "Actual_Close": 3971.26,
+    "Predicted_Close": 4030.96,
+    "Error_Rp": 59.71,
+    "Error_Pct": 1.5035,
+    "Point_Accuracy_Pct": 98.4965,
+    "Direction_Correct": false,
+    "Naive_Close": 4007.44
+  },
+  {
+    "Date": "2026-05-04",
+    "Actual_Close": 3998.4,
+    "Predicted_Close": 3994.29,
+    "Error_Rp": -4.11,
+    "Error_Pct": -0.1028,
+    "Point_Accuracy_Pct": 99.8972,
+    "Direction_Correct": true,
+    "Naive_Close": 3971.26
+  },
+  {
+    "Date": "2026-05-05",
+    "Actual_Close": 4061.72,
+    "Predicted_Close": 4015.58,
+    "Error_Rp": -46.14,
+    "Error_Pct": -1.1359,
+    "Point_Accuracy_Pct": 98.8641,
+    "Direction_Correct": true,
+    "Naive_Close": 3998.4
+  },
+  {
+    "Date": "2026-05-06",
+    "Actual_Close": 4079.81,
+    "Predicted_Close": 4066.83,
+    "Error_Rp": -12.98,
+    "Error_Pct": -0.3181,
+    "Point_Accuracy_Pct": 99.6819,
+    "Direction_Correct": true,
+    "Naive_Close": 4061.72
+  },
+  {
+    "Date": "2026-05-07",
+    "Actual_Close": 4197.41,
+    "Predicted_Close": 4077.18,
+    "Error_Rp": -120.23,
+    "Error_Pct": -2.8644,
+    "Point_Accuracy_Pct": 97.1356,
+    "Direction_Correct": false,
+    "Naive_Close": 4079.81
+  },
+  {
+    "Date": "2026-05-08",
+    "Actual_Close": 4188.37,
+    "Predicted_Close": 4177.22,
+    "Error_Rp": -11.14,
+    "Error_Pct": -0.2661,
+    "Point_Accuracy_Pct": 99.7339,
+    "Direction_Correct": true,
+    "Naive_Close": 4197.41
+  },
+  {
+    "Date": "2026-05-11",
+    "Actual_Close": 4185.37,
+    "Predicted_Close": 4167.44,
+    "Error_Rp": -17.93,
+    "Error_Pct": -0.4284,
+    "Point_Accuracy_Pct": 99.5716,
+    "Direction_Correct": true,
+    "Naive_Close": 4188.37
+  },
+  {
+    "Date": "2026-05-12",
+    "Actual_Close": 4175.52,
+    "Predicted_Close": 4168.27,
+    "Error_Rp": -7.25,
+    "Error_Pct": -0.1736,
+    "Point_Accuracy_Pct": 99.8264,
+    "Direction_Correct": true,
+    "Naive_Close": 4185.37
+  },
+  {
+    "Date": "2026-05-13",
+    "Actual_Close": 4136.13,
+    "Predicted_Close": 4164.38,
+    "Error_Rp": 28.25,
+    "Error_Pct": 0.683,
+    "Point_Accuracy_Pct": 99.317,
+    "Direction_Correct": true,
+    "Naive_Close": 4175.52
+  },
+  {
+    "Date": "2026-05-18",
+    "Actual_Close": 4067.19,
+    "Predicted_Close": 4130.51,
+    "Error_Rp": 63.31,
+    "Error_Pct": 1.5567,
+    "Point_Accuracy_Pct": 98.4433,
+    "Direction_Correct": true,
+    "Naive_Close": 4136.13
+  },
+  {
+    "Date": "2026-05-19",
+    "Actual_Close": 4067.19,
+    "Predicted_Close": 4068.54,
+    "Error_Rp": 1.35,
+    "Error_Pct": 0.0332,
+    "Point_Accuracy_Pct": 99.9668,
+    "Direction_Correct": null,
+    "Naive_Close": 4067.19
+  },
+  {
+    "Date": "2026-05-20",
+    "Actual_Close": 4165.67,
+    "Predicted_Close": 4073.7,
+    "Error_Rp": -91.97,
+    "Error_Pct": -2.2079,
+    "Point_Accuracy_Pct": 97.7921,
+    "Direction_Correct": true,
+    "Naive_Close": 4067.19
+  },
+  {
+    "Date": "2026-05-21",
+    "Actual_Close": 4106.59,
+    "Predicted_Close": 4167.99,
+    "Error_Rp": 61.41,
+    "Error_Pct": 1.4953,
+    "Point_Accuracy_Pct": 98.5047,
+    "Direction_Correct": false,
+    "Naive_Close": 4165.67
+  },
+  {
+    "Date": "2026-05-22",
+    "Actual_Close": 4057.35,
+    "Predicted_Close": 4114.22,
+    "Error_Rp": 56.87,
+    "Error_Pct": 1.4017,
+    "Point_Accuracy_Pct": 98.5983,
+    "Direction_Correct": false,
+    "Naive_Close": 4106.59
+  },
+  {
+    "Date": "2026-05-25",
+    "Actual_Close": 4155.83,
+    "Predicted_Close": 4066.5,
+    "Error_Rp": -89.33,
+    "Error_Pct": -2.1495,
+    "Point_Accuracy_Pct": 97.8505,
+    "Direction_Correct": true,
+    "Naive_Close": 4057.35
+  },
+  {
+    "Date": "2026-05-26",
+    "Actual_Close": 4067.19,
+    "Predicted_Close": 4161.97,
+    "Error_Rp": 94.78,
+    "Error_Pct": 2.3304,
+    "Point_Accuracy_Pct": 97.6696,
+    "Direction_Correct": false,
+    "Naive_Close": 4155.83
+  },
+  {
+    "Date": "2026-05-29",
+    "Actual_Close": 4017.95,
+    "Predicted_Close": 4076.09,
+    "Error_Rp": 58.13,
+    "Error_Pct": 1.4468,
+    "Point_Accuracy_Pct": 98.5532,
+    "Direction_Correct": false,
+    "Naive_Close": 4067.19
+  },
+  {
+    "Date": "2026-06-02",
+    "Actual_Close": 4106.59,
+    "Predicted_Close": 4028.88,
+    "Error_Rp": -77.7,
+    "Error_Pct": -1.8922,
+    "Point_Accuracy_Pct": 98.1078,
+    "Direction_Correct": true,
+    "Naive_Close": 4017.95
+  },
+  {
+    "Date": "2026-06-03",
+    "Actual_Close": 3988.41,
+    "Predicted_Close": 4112.87,
+    "Error_Rp": 124.46,
+    "Error_Pct": 3.1204,
+    "Point_Accuracy_Pct": 96.8796,
+    "Direction_Correct": false,
+    "Naive_Close": 4106.59
+  },
+  {
+    "Date": "2026-06-04",
+    "Actual_Close": 3909.63,
+    "Predicted_Close": 4002.76,
+    "Error_Rp": 93.14,
+    "Error_Pct": 2.3822,
+    "Point_Accuracy_Pct": 97.6178,
+    "Direction_Correct": false,
+    "Naive_Close": 3988.41
+  },
+  {
+    "Date": "2026-06-05",
+    "Actual_Close": 3781.6,
+    "Predicted_Close": 3928.66,
+    "Error_Rp": 147.05,
+    "Error_Pct": 3.8886,
+    "Point_Accuracy_Pct": 96.1114,
+    "Direction_Correct": false,
+    "Naive_Close": 3909.63
+  },
+  {
+    "Date": "2026-06-08",
+    "Actual_Close": 3653.58,
+    "Predicted_Close": 3804.52,
+    "Error_Rp": 150.94,
+    "Error_Pct": 4.1313,
+    "Point_Accuracy_Pct": 95.8687,
+    "Direction_Correct": false,
+    "Naive_Close": 3781.6
+  },
+  {
+    "Date": "2026-06-09",
+    "Actual_Close": 4027.8,
+    "Predicted_Close": 3679.64,
+    "Error_Rp": -348.16,
+    "Error_Pct": -8.6439,
+    "Point_Accuracy_Pct": 91.3561,
+    "Direction_Correct": true,
+    "Naive_Close": 3653.58
+  },
+  {
+    "Date": "2026-06-10",
+    "Actual_Close": 4195.22,
+    "Predicted_Close": 4053.57,
+    "Error_Rp": -141.65,
+    "Error_Pct": -3.3764,
+    "Point_Accuracy_Pct": 96.6236,
+    "Direction_Correct": true,
+    "Naive_Close": 4027.8
+  },
+  {
+    "Date": "2026-06-11",
+    "Actual_Close": 4185.37,
+    "Predicted_Close": 4209.56,
+    "Error_Rp": 24.19,
+    "Error_Pct": 0.5781,
+    "Point_Accuracy_Pct": 99.4219,
+    "Direction_Correct": false,
+    "Naive_Close": 4195.22
+  },
+  {
+    "Date": "2026-06-12",
+    "Actual_Close": 4136.13,
+    "Predicted_Close": 4193.31,
+    "Error_Rp": 57.18,
+    "Error_Pct": 1.3825,
+    "Point_Accuracy_Pct": 98.6175,
+    "Direction_Correct": false,
+    "Naive_Close": 4185.37
+  },
+  {
+    "Date": "2026-06-15",
+    "Actual_Close": 4431.57,
+    "Predicted_Close": 4143.06,
+    "Error_Rp": -288.51,
+    "Error_Pct": -6.5102,
+    "Point_Accuracy_Pct": 93.4898,
+    "Direction_Correct": true,
+    "Naive_Close": 4136.13
+  },
+  {
+    "Date": "2026-06-17",
+    "Actual_Close": 4421.72,
+    "Predicted_Close": 4423.52,
+    "Error_Rp": 1.8,
+    "Error_Pct": 0.0407,
+    "Point_Accuracy_Pct": 99.9593,
+    "Direction_Correct": true,
+    "Naive_Close": 4431.57
+  },
+  {
+    "Date": "2026-06-18",
+    "Actual_Close": 4402.02,
+    "Predicted_Close": 4413.16,
+    "Error_Rp": 11.14,
+    "Error_Pct": 0.253,
+    "Point_Accuracy_Pct": 99.747,
+    "Direction_Correct": true,
+    "Naive_Close": 4421.72
+  },
+  {
+    "Date": "2026-06-19",
+    "Actual_Close": 4244.46,
+    "Predicted_Close": 4395.94,
+    "Error_Rp": 151.48,
+    "Error_Pct": 3.5689,
+    "Point_Accuracy_Pct": 96.4311,
+    "Direction_Correct": true,
+    "Naive_Close": 4402.02
+  },
+  {
+    "Date": "2026-06-22",
+    "Actual_Close": 4155.83,
+    "Predicted_Close": 4246.56,
+    "Error_Rp": 90.74,
+    "Error_Pct": 2.1834,
+    "Point_Accuracy_Pct": 97.8166,
+    "Direction_Correct": false,
+    "Naive_Close": 4244.46
+  },
+  {
+    "Date": "2026-06-23",
+    "Actual_Close": 4057.35,
+    "Predicted_Close": 4168.74,
+    "Error_Rp": 111.39,
+    "Error_Pct": 2.7454,
+    "Point_Accuracy_Pct": 97.2546,
+    "Direction_Correct": false,
+    "Naive_Close": 4155.83
+  },
+  {
+    "Date": "2026-06-24",
+    "Actual_Close": 3909.63,
+    "Predicted_Close": 4074.3,
+    "Error_Rp": 164.67,
+    "Error_Pct": 4.2119,
+    "Point_Accuracy_Pct": 95.7881,
+    "Direction_Correct": false,
+    "Naive_Close": 4057.35
+  },
+  {
+    "Date": "2026-06-25",
+    "Actual_Close": 3939.17,
+    "Predicted_Close": 3930.4,
+    "Error_Rp": -8.77,
+    "Error_Pct": -0.2226,
+    "Point_Accuracy_Pct": 99.7774,
+    "Direction_Correct": true,
+    "Naive_Close": 3909.63
+  },
+  {
+    "Date": "2026-06-26",
+    "Actual_Close": 3929.32,
+    "Predicted_Close": 3960.96,
+    "Error_Rp": 31.64,
+    "Error_Pct": 0.8053,
+    "Point_Accuracy_Pct": 99.1947,
+    "Direction_Correct": false,
+    "Naive_Close": 3939.17
+  },
+  {
+    "Date": "2026-06-29",
+    "Actual_Close": 3880.08,
+    "Predicted_Close": 3951.22,
+    "Error_Rp": 71.14,
+    "Error_Pct": 1.8335,
+    "Point_Accuracy_Pct": 98.1665,
+    "Direction_Correct": false,
+    "Naive_Close": 3929.32
+  },
+  {
+    "Date": "2026-06-30",
+    "Actual_Close": 3791.45,
+    "Predicted_Close": 3900.1,
+    "Error_Rp": 108.65,
+    "Error_Pct": 2.8657,
+    "Point_Accuracy_Pct": 97.1343,
+    "Direction_Correct": false,
+    "Naive_Close": 3880.08
+  },
+  {
+    "Date": "2026-07-01",
+    "Actual_Close": 3752.06,
+    "Predicted_Close": 3812.58,
+    "Error_Rp": 60.52,
+    "Error_Pct": 1.6129,
+    "Point_Accuracy_Pct": 98.3871,
+    "Direction_Correct": false,
+    "Naive_Close": 3791.45
+  },
+  {
+    "Date": "2026-07-02",
+    "Actual_Close": 3840.69,
+    "Predicted_Close": 3773.89,
+    "Error_Rp": -66.8,
+    "Error_Pct": -1.7393,
+    "Point_Accuracy_Pct": 98.2607,
+    "Direction_Correct": true,
+    "Naive_Close": 3752.06
+  },
+  {
+    "Date": "2026-07-03",
+    "Actual_Close": 3949.02,
+    "Predicted_Close": 3855.82,
+    "Error_Rp": -93.2,
+    "Error_Pct": -2.3601,
+    "Point_Accuracy_Pct": 97.6399,
+    "Direction_Correct": true,
+    "Naive_Close": 3840.69
+  },
+  {
+    "Date": "2026-07-06",
+    "Actual_Close": 3968.71,
+    "Predicted_Close": 3948.91,
+    "Error_Rp": -19.8,
+    "Error_Pct": -0.4989,
+    "Point_Accuracy_Pct": 99.5011,
+    "Direction_Correct": false,
+    "Naive_Close": 3949.02
+  },
+  {
+    "Date": "2026-07-07",
+    "Actual_Close": 4008.11,
+    "Predicted_Close": 3958.76,
+    "Error_Rp": -49.35,
+    "Error_Pct": -1.2312,
+    "Point_Accuracy_Pct": 98.7688,
+    "Direction_Correct": false,
+    "Naive_Close": 3968.71
+  },
+  {
+    "Date": "2026-07-08",
+    "Actual_Close": 3909.63,
+    "Predicted_Close": 3989.72,
+    "Error_Rp": 80.09,
+    "Error_Pct": 2.0487,
+    "Point_Accuracy_Pct": 97.9513,
+    "Direction_Correct": true,
+    "Naive_Close": 4008.11
+  },
+  {
+    "Date": "2026-07-09",
+    "Actual_Close": 3978.56,
+    "Predicted_Close": 3898.19,
+    "Error_Rp": -80.37,
+    "Error_Pct": -2.0202,
+    "Point_Accuracy_Pct": 97.9798,
+    "Direction_Correct": false,
+    "Naive_Close": 3909.63
+  },
+  {
+    "Date": "2026-07-10",
+    "Actual_Close": 4017.95,
+    "Predicted_Close": 3962.79,
+    "Error_Rp": -55.16,
+    "Error_Pct": -1.373,
+    "Point_Accuracy_Pct": 98.627,
+    "Direction_Correct": false,
+    "Naive_Close": 3978.56
+  },
+  {
+    "Date": "2026-07-13",
+    "Actual_Close": 4185.37,
+    "Predicted_Close": 3999.38,
+    "Error_Rp": -185.99,
+    "Error_Pct": -4.4438,
+    "Point_Accuracy_Pct": 95.5562,
+    "Direction_Correct": false,
+    "Naive_Close": 4017.95
+  },
+  {
+    "Date": "2026-07-14",
+    "Actual_Close": 4096.74,
+    "Predicted_Close": 4158.71,
+    "Error_Rp": 61.97,
+    "Error_Pct": 1.5127,
+    "Point_Accuracy_Pct": 98.4873,
+    "Direction_Correct": true,
+    "Naive_Close": 4185.37
+  },
+  {
+    "Date": "2026-07-15",
+    "Actual_Close": 4136.13,
+    "Predicted_Close": 4078.62,
+    "Error_Rp": -57.5,
+    "Error_Pct": -1.3903,
+    "Point_Accuracy_Pct": 98.6097,
+    "Direction_Correct": false,
+    "Naive_Close": 4096.74
+  },
+  {
+    "Date": "2026-07-16",
+    "Actual_Close": 4244.46,
+    "Predicted_Close": 4121.07,
+    "Error_Rp": -123.39,
+    "Error_Pct": -2.907,
+    "Point_Accuracy_Pct": 97.093,
+    "Direction_Correct": false,
+    "Naive_Close": 4136.13
+  },
+  {
+    "Date": "2026-07-17",
+    "Actual_Close": 4411.87,
+    "Predicted_Close": 4227.39,
+    "Error_Rp": -184.48,
+    "Error_Pct": -4.1815,
+    "Point_Accuracy_Pct": 95.8185,
+    "Direction_Correct": false,
+    "Naive_Close": 4244.46
+  },
+  {
+    "Date": "2026-07-20",
+    "Actual_Close": 4382.33,
+    "Predicted_Close": 4385.43,
+    "Error_Rp": 3.1,
+    "Error_Pct": 0.0708,
+    "Point_Accuracy_Pct": 99.9292,
+    "Direction_Correct": true,
+    "Naive_Close": 4411.87
+  },
+  {
+    "Date": "2026-07-21",
+    "Actual_Close": 4411.87,
+    "Predicted_Close": 4362.53,
+    "Error_Rp": -49.34,
+    "Error_Pct": -1.1183,
+    "Point_Accuracy_Pct": 98.8817,
+    "Direction_Correct": false,
+    "Naive_Close": 4382.33
+  },
+  {
+    "Date": "2026-07-22",
+    "Actual_Close": 4352.78,
+    "Predicted_Close": 4397.44,
+    "Error_Rp": 44.65,
+    "Error_Pct": 1.0259,
+    "Point_Accuracy_Pct": 98.9741,
+    "Direction_Correct": true,
+    "Naive_Close": 4411.87
+  },
+  {
+    "Date": "2026-07-23",
+    "Actual_Close": 4313.39,
+    "Predicted_Close": 4347.4,
+    "Error_Rp": 34.01,
+    "Error_Pct": 0.7884,
+    "Point_Accuracy_Pct": 99.2116,
+    "Direction_Correct": true,
+    "Naive_Close": 4352.78
+  },
+  {
+    "Date": "2026-07-24",
+    "Actual_Close": 4067.19,
+    "Predicted_Close": 4310.15,
+    "Error_Rp": 242.96,
+    "Error_Pct": 5.9737,
+    "Point_Accuracy_Pct": 94.0263,
+    "Direction_Correct": true,
+    "Naive_Close": 4313.39
+  },
+  {
+    "Date": "2026-07-27",
+    "Actual_Close": 4096.74,
+    "Predicted_Close": 4069.07,
+    "Error_Rp": -27.67,
+    "Error_Pct": -0.6754,
+    "Point_Accuracy_Pct": 99.3246,
+    "Direction_Correct": true,
+    "Naive_Close": 4067.19
+  },
+  {
+    "Date": "2026-07-28",
+    "Actual_Close": 4037.65,
+    "Predicted_Close": 4103.55,
+    "Error_Rp": 65.9,
+    "Error_Pct": 1.6321,
+    "Point_Accuracy_Pct": 98.3679,
+    "Direction_Correct": false,
+    "Naive_Close": 4096.74
+  },
+  {
+    "Date": "2026-07-29",
+    "Actual_Close": 4027.8,
+    "Predicted_Close": 4048.31,
+    "Error_Rp": 20.51,
+    "Error_Pct": 0.5091,
+    "Point_Accuracy_Pct": 99.4909,
+    "Direction_Correct": false,
+    "Naive_Close": 4037.65
+  },
+  {
+    "Date": "2026-07-30",
+    "Actual_Close": 4096.74,
+    "Predicted_Close": 4041.0,
+    "Error_Rp": -55.73,
+    "Error_Pct": -1.3604,
+    "Point_Accuracy_Pct": 98.6396,
+    "Direction_Correct": true,
+    "Naive_Close": 4027.8
+  },
+  {
+    "Date": "2026-07-31",
+    "Actual_Close": 4126.28,
+    "Predicted_Close": 4107.69,
+    "Error_Rp": -18.59,
+    "Error_Pct": -0.4506,
+    "Point_Accuracy_Pct": 99.5494,
+    "Direction_Correct": true,
+    "Naive_Close": 4096.74
+  },
+  {
+    "Date": "2026-08-03",
+    "Actual_Close": 4106.59,
+    "Predicted_Close": 4133.02,
+    "Error_Rp": 26.44,
+    "Error_Pct": 0.6438,
+    "Point_Accuracy_Pct": 99.3562,
+    "Direction_Correct": false,
+    "Naive_Close": 4126.28
+  },
+  {
+    "Date": "2026-08-04",
+    "Actual_Close": 4195.22,
+    "Predicted_Close": 4113.25,
+    "Error_Rp": -81.96,
+    "Error_Pct": -1.9537,
+    "Point_Accuracy_Pct": 98.0463,
+    "Direction_Correct": true,
+    "Naive_Close": 4106.59
+  },
+  {
+    "Date": "2026-08-05",
+    "Actual_Close": 4155.83,
+    "Predicted_Close": 4189.25,
+    "Error_Rp": 33.42,
+    "Error_Pct": 0.8042,
+    "Point_Accuracy_Pct": 99.1958,
+    "Direction_Correct": true,
+    "Naive_Close": 4195.22
+  },
+  {
+    "Date": "2026-08-06",
+    "Actual_Close": 4136.13,
+    "Predicted_Close": 4152.19,
+    "Error_Rp": 16.06,
+    "Error_Pct": 0.3884,
+    "Point_Accuracy_Pct": 99.6116,
+    "Direction_Correct": true,
+    "Naive_Close": 4155.83
+  },
+  {
+    "Date": "2026-08-07",
+    "Actual_Close": 4175.52,
+    "Predicted_Close": 4136.26,
+    "Error_Rp": -39.26,
+    "Error_Pct": -0.9403,
+    "Point_Accuracy_Pct": 99.0597,
+    "Direction_Correct": true,
+    "Naive_Close": 4136.13
+  },
+  {
+    "Date": "2026-08-10",
+    "Actual_Close": 4116.43,
+    "Predicted_Close": 4172.1,
+    "Error_Rp": 55.66,
+    "Error_Pct": 1.3522,
+    "Point_Accuracy_Pct": 98.6478,
+    "Direction_Correct": true,
+    "Naive_Close": 4175.52
+  },
+  {
+    "Date": "2026-08-11",
+    "Actual_Close": 4057.35,
+    "Predicted_Close": 4120.45,
+    "Error_Rp": 63.1,
+    "Error_Pct": 1.5553,
+    "Point_Accuracy_Pct": 98.4447,
+    "Direction_Correct": false,
+    "Naive_Close": 4116.43
+  },
+  {
+    "Date": "2026-08-12",
+    "Actual_Close": 4067.19,
+    "Predicted_Close": 4069.33,
+    "Error_Rp": 2.13,
+    "Error_Pct": 0.0525,
+    "Point_Accuracy_Pct": 99.9475,
+    "Direction_Correct": true,
+    "Naive_Close": 4057.35
+  },
+  {
+    "Date": "2026-08-13",
+    "Actual_Close": 4067.19,
+    "Predicted_Close": 4080.29,
+    "Error_Rp": 13.1,
+    "Error_Pct": 0.322,
+    "Point_Accuracy_Pct": 99.678,
+    "Direction_Correct": null,
+    "Naive_Close": 4067.19
+  },
+  {
+    "Date": "2026-08-14",
+    "Actual_Close": 4106.59,
+    "Predicted_Close": 4081.42,
+    "Error_Rp": -25.17,
+    "Error_Pct": -0.6129,
+    "Point_Accuracy_Pct": 99.3871,
+    "Direction_Correct": true,
+    "Naive_Close": 4067.19
+  },
+  {
+    "Date": "2026-08-18",
+    "Actual_Close": 4086.89,
+    "Predicted_Close": 4112.23,
+    "Error_Rp": 25.34,
+    "Error_Pct": 0.6201,
+    "Point_Accuracy_Pct": 99.3799,
+    "Direction_Correct": false,
+    "Naive_Close": 4106.59
+  },
+  {
+    "Date": "2026-08-19",
+    "Actual_Close": 4077.04,
+    "Predicted_Close": 4093.21,
+    "Error_Rp": 16.17,
+    "Error_Pct": 0.3966,
+    "Point_Accuracy_Pct": 99.6034,
+    "Direction_Correct": false,
+    "Naive_Close": 4086.89
+  },
+  {
+    "Date": "2026-08-20",
+    "Actual_Close": 4086.89,
+    "Predicted_Close": 4083.41,
+    "Error_Rp": -3.48,
+    "Error_Pct": -0.085,
+    "Point_Accuracy_Pct": 99.915,
+    "Direction_Correct": true,
+    "Naive_Close": 4077.04
+  },
+  {
+    "Date": "2026-08-21",
+    "Actual_Close": 4155.83,
+    "Predicted_Close": 4090.48,
+    "Error_Rp": -65.34,
+    "Error_Pct": -1.5723,
+    "Point_Accuracy_Pct": 98.4277,
+    "Direction_Correct": true,
+    "Naive_Close": 4086.89
+  },
+  {
+    "Date": "2026-08-24",
+    "Actual_Close": 4136.13,
+    "Predicted_Close": 4148.92,
+    "Error_Rp": 12.79,
+    "Error_Pct": 0.3092,
+    "Point_Accuracy_Pct": 99.6908,
+    "Direction_Correct": true,
+    "Naive_Close": 4155.83
+  },
+  {
+    "Date": "2026-08-26",
+    "Actual_Close": 4096.74,
+    "Predicted_Close": 4132.57,
+    "Error_Rp": 35.83,
+    "Error_Pct": 0.8745,
+    "Point_Accuracy_Pct": 99.1255,
+    "Direction_Correct": true,
+    "Naive_Close": 4136.13
+  },
+  {
+    "Date": "2026-08-27",
+    "Actual_Close": 4145.98,
+    "Predicted_Close": 4098.05,
+    "Error_Rp": -47.93,
+    "Error_Pct": -1.156,
+    "Point_Accuracy_Pct": 98.844,
+    "Direction_Correct": true,
+    "Naive_Close": 4096.74
+  },
+  {
+    "Date": "2026-08-28",
+    "Actual_Close": 4185.37,
+    "Predicted_Close": 4142.86,
+    "Error_Rp": -42.51,
+    "Error_Pct": -1.0158,
+    "Point_Accuracy_Pct": 98.9842,
+    "Direction_Correct": false,
+    "Naive_Close": 4145.98
+  },
+  {
+    "Date": "2026-08-31",
+    "Actual_Close": 4165.67,
+    "Predicted_Close": 4179.54,
+    "Error_Rp": 13.87,
+    "Error_Pct": 0.333,
+    "Point_Accuracy_Pct": 99.667,
+    "Direction_Correct": true,
+    "Naive_Close": 4185.37
+  },
+  {
+    "Date": "2026-09-01",
+    "Actual_Close": 4254.3,
+    "Predicted_Close": 4160.94,
+    "Error_Rp": -93.36,
+    "Error_Pct": -2.1946,
+    "Point_Accuracy_Pct": 97.8054,
+    "Direction_Correct": false,
+    "Naive_Close": 4165.67
+  },
+  {
+    "Date": "2026-09-02",
+    "Actual_Close": 4293.7,
+    "Predicted_Close": 4243.42,
+    "Error_Rp": -50.28,
+    "Error_Pct": -1.1709,
+    "Point_Accuracy_Pct": 98.8291,
+    "Direction_Correct": false,
+    "Naive_Close": 4254.3
+  },
+  {
+    "Date": "2026-09-03",
+    "Actual_Close": 4392.18,
+    "Predicted_Close": 4286.14,
+    "Error_Rp": -106.03,
+    "Error_Pct": -2.4141,
+    "Point_Accuracy_Pct": 97.5859,
+    "Direction_Correct": false,
+    "Naive_Close": 4293.7
+  },
+  {
+    "Date": "2026-09-04",
+    "Actual_Close": 4352.78,
+    "Predicted_Close": 4377.6,
+    "Error_Rp": 24.82,
+    "Error_Pct": 0.5702,
+    "Point_Accuracy_Pct": 99.4298,
+    "Direction_Correct": true,
+    "Naive_Close": 4392.18
+  },
+  {
+    "Date": "2026-09-07",
+    "Actual_Close": 4323.24,
+    "Predicted_Close": 4351.9,
+    "Error_Rp": 28.66,
+    "Error_Pct": 0.663,
+    "Point_Accuracy_Pct": 99.337,
+    "Direction_Correct": true,
+    "Naive_Close": 4352.78
+  },
+  {
+    "Date": "2026-09-08",
+    "Actual_Close": 4362.63,
+    "Predicted_Close": 4330.42,
+    "Error_Rp": -32.21,
+    "Error_Pct": -0.7383,
+    "Point_Accuracy_Pct": 99.2617,
+    "Direction_Correct": true,
+    "Naive_Close": 4323.24
+  },
+  {
+    "Date": "2026-09-09",
+    "Actual_Close": 4323.24,
+    "Predicted_Close": 4371.17,
+    "Error_Rp": 47.93,
+    "Error_Pct": 1.1087,
+    "Point_Accuracy_Pct": 98.8913,
+    "Direction_Correct": false,
+    "Naive_Close": 4362.63
+  },
+  {
+    "Date": "2026-09-10",
+    "Actual_Close": 4303.54,
+    "Predicted_Close": 4333.83,
+    "Error_Rp": 30.28,
+    "Error_Pct": 0.7037,
+    "Point_Accuracy_Pct": 99.2963,
+    "Direction_Correct": false,
+    "Naive_Close": 4323.24
+  },
+  {
+    "Date": "2026-09-11",
+    "Actual_Close": 4293.7,
+    "Predicted_Close": 4315.41,
+    "Error_Rp": 21.72,
+    "Error_Pct": 0.5058,
+    "Point_Accuracy_Pct": 99.4942,
+    "Direction_Correct": false,
+    "Naive_Close": 4303.54
+  },
+  {
+    "Date": "2026-09-14",
+    "Actual_Close": 4372.48,
+    "Predicted_Close": 4307.0,
+    "Error_Rp": -65.48,
+    "Error_Pct": -1.4976,
+    "Point_Accuracy_Pct": 98.5024,
+    "Direction_Correct": true,
+    "Naive_Close": 4293.7
+  },
+  {
+    "Date": "2026-09-15",
+    "Actual_Close": 4274.0,
+    "Predicted_Close": 4374.15,
+    "Error_Rp": 100.15,
+    "Error_Pct": 2.3432,
+    "Point_Accuracy_Pct": 97.6568,
+    "Direction_Correct": false,
+    "Naive_Close": 4372.48
+  },
+  {
+    "Date": "2026-09-16",
+    "Actual_Close": 4260.0,
+    "Predicted_Close": 4282.41,
+    "Error_Rp": 22.41,
+    "Error_Pct": 0.526,
+    "Point_Accuracy_Pct": 99.474,
+    "Direction_Correct": false,
+    "Naive_Close": 4274.0
+  },
+  {
+    "Date": "2026-09-17",
+    "Actual_Close": 4350.0,
+    "Predicted_Close": 4269.82,
+    "Error_Rp": -80.18,
+    "Error_Pct": -1.8431,
+    "Point_Accuracy_Pct": 98.1569,
+    "Direction_Correct": true,
+    "Naive_Close": 4260.0
+  },
+  {
+    "Date": "2026-09-18",
+    "Actual_Close": 4260.0,
+    "Predicted_Close": 4359.76,
+    "Error_Rp": 99.76,
+    "Error_Pct": 2.3417,
+    "Point_Accuracy_Pct": 97.6583,
+    "Direction_Correct": false,
+    "Naive_Close": 4350.0
+  },
+  {
+    "Date": "2026-09-21",
+    "Actual_Close": 4200.0,
+    "Predicted_Close": 4269.98,
+    "Error_Rp": 69.98,
+    "Error_Pct": 1.6662,
+    "Point_Accuracy_Pct": 98.3338,
+    "Direction_Correct": false,
+    "Naive_Close": 4260.0
+  },
+  {
+    "Date": "2026-09-22",
+    "Actual_Close": 4160.0,
+    "Predicted_Close": 4213.52,
+    "Error_Rp": 53.52,
+    "Error_Pct": 1.2865,
+    "Point_Accuracy_Pct": 98.7135,
+    "Direction_Correct": false,
+    "Naive_Close": 4200.0
+  },
+  {
+    "Date": "2026-09-23",
+    "Actual_Close": 4190.0,
+    "Predicted_Close": 4176.28,
+    "Error_Rp": -13.72,
+    "Error_Pct": -0.3275,
+    "Point_Accuracy_Pct": 99.6725,
+    "Direction_Correct": true,
+    "Naive_Close": 4160.0
+  },
+  {
+    "Date": "2026-09-24",
+    "Actual_Close": 4070.0,
+    "Predicted_Close": 4206.48,
+    "Error_Rp": 136.48,
+    "Error_Pct": 3.3534,
+    "Point_Accuracy_Pct": 96.6466,
+    "Direction_Correct": false,
+    "Naive_Close": 4190.0
+  },
+  {
+    "Date": "2026-09-25",
+    "Actual_Close": 4080.0,
+    "Predicted_Close": 4092.09,
+    "Error_Rp": 12.09,
+    "Error_Pct": 0.2963,
+    "Point_Accuracy_Pct": 99.7037,
+    "Direction_Correct": true,
+    "Naive_Close": 4070.0
+  },
+  {
+    "Date": "2026-09-28",
+    "Actual_Close": 4020.0,
+    "Predicted_Close": 4102.77,
+    "Error_Rp": 82.77,
+    "Error_Pct": 2.059,
+    "Point_Accuracy_Pct": 97.941,
+    "Direction_Correct": false,
+    "Naive_Close": 4080.0
+  },
+  {
+    "Date": "2026-09-29",
+    "Actual_Close": 4030.0,
+    "Predicted_Close": 4045.92,
+    "Error_Rp": 15.92,
+    "Error_Pct": 0.3949,
+    "Point_Accuracy_Pct": 99.6051,
+    "Direction_Correct": true,
+    "Naive_Close": 4020.0
+  },
+  {
+    "Date": "2026-09-30",
+    "Actual_Close": 4010.0,
+    "Predicted_Close": 4054.61,
+    "Error_Rp": 44.61,
+    "Error_Pct": 1.1124,
+    "Point_Accuracy_Pct": 98.8876,
+    "Direction_Correct": false,
+    "Naive_Close": 4030.0
+  },
+  {
+    "Date": "2026-10-01",
+    "Actual_Close": 4010.0,
+    "Predicted_Close": 4035.71,
+    "Error_Rp": 25.71,
+    "Error_Pct": 0.641,
+    "Point_Accuracy_Pct": 99.359,
+    "Direction_Correct": null,
+    "Naive_Close": 4010.0
+  },
+  {
+    "Date": "2026-10-02",
+    "Actual_Close": 4030.0,
+    "Predicted_Close": 4032.02,
+    "Error_Rp": 2.02,
+    "Error_Pct": 0.0502,
+    "Point_Accuracy_Pct": 99.9498,
+    "Direction_Correct": true,
+    "Naive_Close": 4010.0
+  },
+  {
+    "Date": "2026-10-05",
+    "Actual_Close": 4100.0,
+    "Predicted_Close": 4044.82,
+    "Error_Rp": -55.18,
+    "Error_Pct": -1.3459,
+    "Point_Accuracy_Pct": 98.6541,
+    "Direction_Correct": true,
+    "Naive_Close": 4030.0
+  },
+  {
+    "Date": "2026-10-06",
+    "Actual_Close": 4100.0,
+    "Predicted_Close": 4098.63,
+    "Error_Rp": -1.37,
+    "Error_Pct": -0.0335,
+    "Point_Accuracy_Pct": 99.9665,
+    "Direction_Correct": null,
+    "Naive_Close": 4100.0
+  },
+  {
+    "Date": "2026-10-07",
+    "Actual_Close": 4100.0,
+    "Predicted_Close": 4094.11,
+    "Error_Rp": -5.89,
+    "Error_Pct": -0.1438,
+    "Point_Accuracy_Pct": 99.8562,
+    "Direction_Correct": null,
+    "Naive_Close": 4100.0
+  },
+  {
+    "Date": "2026-10-08",
+    "Actual_Close": 4000.0,
+    "Predicted_Close": 4092.67,
+    "Error_Rp": 92.67,
+    "Error_Pct": 2.3168,
+    "Point_Accuracy_Pct": 97.6832,
+    "Direction_Correct": true,
+    "Naive_Close": 4100.0
+  },
+  {
+    "Date": "2026-10-09",
+    "Actual_Close": 4040.0,
+    "Predicted_Close": 4002.7,
+    "Error_Rp": -37.3,
+    "Error_Pct": -0.9233,
+    "Point_Accuracy_Pct": 99.0767,
+    "Direction_Correct": true,
+    "Naive_Close": 4000.0
+  },
+  {
+    "Date": "2026-10-12",
+    "Actual_Close": 4010.0,
+    "Predicted_Close": 4039.4,
+    "Error_Rp": 29.4,
+    "Error_Pct": 0.7332,
+    "Point_Accuracy_Pct": 99.2668,
+    "Direction_Correct": true,
+    "Naive_Close": 4040.0
+  },
+  {
+    "Date": "2026-10-13",
+    "Actual_Close": 3990.0,
+    "Predicted_Close": 4014.16,
+    "Error_Rp": 24.16,
+    "Error_Pct": 0.6056,
+    "Point_Accuracy_Pct": 99.3944,
+    "Direction_Correct": false,
+    "Naive_Close": 4010.0
+  },
+  {
+    "Date": "2026-10-14",
+    "Actual_Close": 3960.0,
+    "Predicted_Close": 3997.9,
+    "Error_Rp": 37.9,
+    "Error_Pct": 0.957,
+    "Point_Accuracy_Pct": 99.043,
+    "Direction_Correct": false,
+    "Naive_Close": 3990.0
+  },
+  {
+    "Date": "2026-10-15",
+    "Actual_Close": 3980.0,
+    "Predicted_Close": 3972.64,
+    "Error_Rp": -7.36,
+    "Error_Pct": -0.1848,
+    "Point_Accuracy_Pct": 99.8152,
+    "Direction_Correct": true,
+    "Naive_Close": 3960.0
+  },
+  {
+    "Date": "2026-10-16",
+    "Actual_Close": 3390.0,
+    "Predicted_Close": 3989.89,
+    "Error_Rp": 599.89,
+    "Error_Pct": 17.696,
+    "Point_Accuracy_Pct": 82.304,
+    "Direction_Correct": false,
+    "Naive_Close": 3980.0
+  },
+  {
+    "Date": "2026-10-19",
+    "Actual_Close": 3360.0,
+    "Predicted_Close": 3413.64,
+    "Error_Rp": 53.64,
+    "Error_Pct": 1.5965,
+    "Point_Accuracy_Pct": 98.4035,
+    "Direction_Correct": false,
+    "Naive_Close": 3390.0
+  },
+  {
+    "Date": "2026-10-20",
+    "Actual_Close": 3690.0,
+    "Predicted_Close": 3389.07,
+    "Error_Rp": -300.93,
+    "Error_Pct": -8.1552,
+    "Point_Accuracy_Pct": 91.8448,
+    "Direction_Correct": true,
+    "Naive_Close": 3360.0
+  },
+  {
+    "Date": "2026-10-21",
+    "Actual_Close": 3700.0,
+    "Predicted_Close": 3718.47,
+    "Error_Rp": 18.47,
+    "Error_Pct": 0.4993,
+    "Point_Accuracy_Pct": 99.5007,
+    "Direction_Correct": true,
+    "Naive_Close": 3690.0
+  },
+  {
+    "Date": "2026-10-22",
+    "Actual_Close": 3850.0,
+    "Predicted_Close": 3724.54,
+    "Error_Rp": -125.46,
+    "Error_Pct": -3.2587,
+    "Point_Accuracy_Pct": 96.7413,
+    "Direction_Correct": true,
+    "Naive_Close": 3700.0
+  },
+  {
+    "Date": "2026-10-23",
+    "Actual_Close": 3900.0,
+    "Predicted_Close": 3861.43,
+    "Error_Rp": -38.57,
+    "Error_Pct": -0.9889,
+    "Point_Accuracy_Pct": 99.0111,
+    "Direction_Correct": true,
+    "Naive_Close": 3850.0
+  },
+  {
+    "Date": "2026-10-26",
+    "Actual_Close": 3910.0,
+    "Predicted_Close": 3898.49,
+    "Error_Rp": -11.51,
+    "Error_Pct": -0.2945,
+    "Point_Accuracy_Pct": 99.7055,
+    "Direction_Correct": false,
+    "Naive_Close": 3900.0
+  },
+  {
+    "Date": "2026-10-27",
+    "Actual_Close": 3870.0,
+    "Predicted_Close": 3905.0,
+    "Error_Rp": 35.0,
+    "Error_Pct": 0.9045,
+    "Point_Accuracy_Pct": 99.0955,
+    "Direction_Correct": true,
+    "Naive_Close": 3910.0
+  },
+  {
+    "Date": "2026-10-28",
+    "Actual_Close": 3840.0,
+    "Predicted_Close": 3871.03,
+    "Error_Rp": 31.03,
+    "Error_Pct": 0.8081,
+    "Point_Accuracy_Pct": 99.1919,
+    "Direction_Correct": false,
+    "Naive_Close": 3870.0
+  },
+  {
+    "Date": "2026-10-29",
+    "Actual_Close": 3720.0,
+    "Predicted_Close": 3845.88,
+    "Error_Rp": 125.88,
+    "Error_Pct": 3.3839,
+    "Point_Accuracy_Pct": 96.6161,
+    "Direction_Correct": false,
+    "Naive_Close": 3840.0
+  },
+  {
+    "Date": "2026-10-30",
+    "Actual_Close": 3720.0,
+    "Predicted_Close": 3734.97,
+    "Error_Rp": 14.97,
+    "Error_Pct": 0.4025,
+    "Point_Accuracy_Pct": 99.5975,
+    "Direction_Correct": null,
+    "Naive_Close": 3720.0
+  },
+  {
+    "Date": "2026-11-02",
+    "Actual_Close": 3700.0,
+    "Predicted_Close": 3734.1,
+    "Error_Rp": 34.1,
+    "Error_Pct": 0.9216,
+    "Point_Accuracy_Pct": 99.0784,
+    "Direction_Correct": false,
+    "Naive_Close": 3720.0
+  },
+  {
+    "Date": "2026-11-03",
+    "Actual_Close": 3590.0,
+    "Predicted_Close": 3710.79,
+    "Error_Rp": 120.79,
+    "Error_Pct": 3.3647,
+    "Point_Accuracy_Pct": 96.6353,
+    "Direction_Correct": false,
+    "Naive_Close": 3700.0
+  },
+  {
+    "Date": "2026-11-04",
+    "Actual_Close": 3600.0,
+    "Predicted_Close": 3607.2,
+    "Error_Rp": 7.2,
+    "Error_Pct": 0.1999,
+    "Point_Accuracy_Pct": 99.8001,
+    "Direction_Correct": true,
+    "Naive_Close": 3590.0
+  },
+  {
+    "Date": "2026-11-05",
+    "Actual_Close": 3610.0,
+    "Predicted_Close": 3612.4,
+    "Error_Rp": 2.4,
+    "Error_Pct": 0.0664,
+    "Point_Accuracy_Pct": 99.9336,
+    "Direction_Correct": true,
+    "Naive_Close": 3600.0
+  },
+  {
+    "Date": "2026-11-06",
+    "Actual_Close": 3700.0,
+    "Predicted_Close": 3620.27,
+    "Error_Rp": -79.73,
+    "Error_Pct": -2.1549,
+    "Point_Accuracy_Pct": 97.8451,
+    "Direction_Correct": true,
+    "Naive_Close": 3610.0
+  },
+  {
+    "Date": "2026-11-09",
+    "Actual_Close": 3710.0,
+    "Predicted_Close": 3701.81,
+    "Error_Rp": -8.19,
+    "Error_Pct": -0.2207,
+    "Point_Accuracy_Pct": 99.7793,
+    "Direction_Correct": true,
+    "Naive_Close": 3700.0
+  },
+  {
+    "Date": "2026-11-10",
+    "Actual_Close": 3750.0,
+    "Predicted_Close": 3706.07,
+    "Error_Rp": -43.93,
+    "Error_Pct": -1.1715,
+    "Point_Accuracy_Pct": 98.8285,
+    "Direction_Correct": false,
+    "Naive_Close": 3710.0
+  },
+  {
+    "Date": "2026-11-11",
+    "Actual_Close": 3770.0,
+    "Predicted_Close": 3739.81,
+    "Error_Rp": -30.19,
+    "Error_Pct": -0.8007,
+    "Point_Accuracy_Pct": 99.1993,
+    "Direction_Correct": false,
+    "Naive_Close": 3750.0
+  },
+  {
+    "Date": "2026-11-12",
+    "Actual_Close": 3890.0,
+    "Predicted_Close": 3756.02,
+    "Error_Rp": -133.98,
+    "Error_Pct": -3.4441,
+    "Point_Accuracy_Pct": 96.5559,
+    "Direction_Correct": false,
+    "Naive_Close": 3770.0
+  },
+  {
+    "Date": "2026-11-13",
+    "Actual_Close": 3890.0,
+    "Predicted_Close": 3866.67,
+    "Error_Rp": -23.33,
+    "Error_Pct": -0.5996,
+    "Point_Accuracy_Pct": 99.4004,
+    "Direction_Correct": null,
+    "Naive_Close": 3890.0
+  },
+  {
+    "Date": "2026-11-16",
+    "Actual_Close": 3900.0,
+    "Predicted_Close": 3871.42,
+    "Error_Rp": -28.58,
+    "Error_Pct": -0.7327,
+    "Point_Accuracy_Pct": 99.2673,
+    "Direction_Correct": false,
+    "Naive_Close": 3890.0
+  },
+  {
+    "Date": "2026-11-17",
+    "Actual_Close": 3940.0,
+    "Predicted_Close": 3885.1,
+    "Error_Rp": -54.9,
+    "Error_Pct": -1.3934,
+    "Point_Accuracy_Pct": 98.6066,
+    "Direction_Correct": false,
+    "Naive_Close": 3900.0
+  },
+  {
+    "Date": "2026-11-18",
+    "Actual_Close": 3920.0,
+    "Predicted_Close": 3926.47,
+    "Error_Rp": 6.47,
+    "Error_Pct": 0.165,
+    "Point_Accuracy_Pct": 99.835,
+    "Direction_Correct": true,
+    "Naive_Close": 3940.0
+  },
+  {
+    "Date": "2026-11-19",
+    "Actual_Close": 3910.0,
+    "Predicted_Close": 3913.37,
+    "Error_Rp": 3.37,
+    "Error_Pct": 0.0861,
+    "Point_Accuracy_Pct": 99.9139,
+    "Direction_Correct": true,
+    "Naive_Close": 3920.0
+  },
+  {
+    "Date": "2026-11-20",
+    "Actual_Close": 3890.0,
+    "Predicted_Close": 3909.78,
+    "Error_Rp": 19.78,
+    "Error_Pct": 0.5084,
+    "Point_Accuracy_Pct": 99.4916,
+    "Direction_Correct": true,
+    "Naive_Close": 3910.0
+  },
+  {
+    "Date": "2026-11-23",
+    "Actual_Close": 3880.0,
+    "Predicted_Close": 3893.68,
+    "Error_Rp": 13.68,
+    "Error_Pct": 0.3527,
+    "Point_Accuracy_Pct": 99.6473,
+    "Direction_Correct": false,
+    "Naive_Close": 3890.0
+  },
+  {
+    "Date": "2026-11-24",
+    "Actual_Close": 3990.0,
+    "Predicted_Close": 3886.82,
+    "Error_Rp": -103.18,
+    "Error_Pct": -2.586,
+    "Point_Accuracy_Pct": 97.414,
+    "Direction_Correct": true,
+    "Naive_Close": 3880.0
+  },
+  {
+    "Date": "2026-11-25",
+    "Actual_Close": 4000.0,
+    "Predicted_Close": 3991.25,
+    "Error_Rp": -8.75,
+    "Error_Pct": -0.2188,
+    "Point_Accuracy_Pct": 99.7812,
+    "Direction_Correct": true,
+    "Naive_Close": 3990.0
+  },
+  {
+    "Date": "2026-11-26",
+    "Actual_Close": 3990.0,
+    "Predicted_Close": 4001.62,
+    "Error_Rp": 11.62,
+    "Error_Pct": 0.2913,
+    "Point_Accuracy_Pct": 99.7087,
+    "Direction_Correct": false,
+    "Naive_Close": 4000.0
+  },
+  {
+    "Date": "2026-11-27",
+    "Actual_Close": 4020.0,
+    "Predicted_Close": 3993.51,
+    "Error_Rp": -26.49,
+    "Error_Pct": -0.659,
+    "Point_Accuracy_Pct": 99.341,
+    "Direction_Correct": true,
+    "Naive_Close": 3990.0
+  },
+  {
+    "Date": "2026-11-30",
+    "Actual_Close": 4130.0,
+    "Predicted_Close": 4022.14,
+    "Error_Rp": -107.86,
+    "Error_Pct": -2.6116,
+    "Point_Accuracy_Pct": 97.3884,
+    "Direction_Correct": true,
+    "Naive_Close": 4020.0
+  },
+  {
+    "Date": "2026-12-01",
+    "Actual_Close": 4130.0,
+    "Predicted_Close": 4117.04,
+    "Error_Rp": -12.96,
+    "Error_Pct": -0.3138,
+    "Point_Accuracy_Pct": 99.6862,
+    "Direction_Correct": null,
+    "Naive_Close": 4130.0
+  },
+  {
+    "Date": "2026-12-02",
+    "Actual_Close": 4040.0,
+    "Predicted_Close": 4123.41,
+    "Error_Rp": 83.41,
+    "Error_Pct": 2.0646,
+    "Point_Accuracy_Pct": 97.9354,
+    "Direction_Correct": true,
+    "Naive_Close": 4130.0
+  },
+  {
+    "Date": "2026-12-03",
+    "Actual_Close": 4000.0,
+    "Predicted_Close": 4038.03,
+    "Error_Rp": 38.03,
+    "Error_Pct": 0.9508,
+    "Point_Accuracy_Pct": 99.0492,
+    "Direction_Correct": true,
+    "Naive_Close": 4040.0
+  },
+  {
+    "Date": "2026-12-04",
+    "Actual_Close": 4000.0,
+    "Predicted_Close": 4003.27,
+    "Error_Rp": 3.27,
+    "Error_Pct": 0.0818,
+    "Point_Accuracy_Pct": 99.9182,
+    "Direction_Correct": null,
+    "Naive_Close": 4000.0
+  },
+  {
+    "Date": "2026-12-07",
+    "Actual_Close": 3960.0,
+    "Predicted_Close": 4007.06,
+    "Error_Rp": 47.06,
+    "Error_Pct": 1.1884,
+    "Point_Accuracy_Pct": 98.8116,
+    "Direction_Correct": false,
+    "Naive_Close": 4000.0
+  },
+  {
+    "Date": "2026-12-08",
+    "Actual_Close": 3960.0,
+    "Predicted_Close": 3971.51,
+    "Error_Rp": 11.51,
+    "Error_Pct": 0.2907,
+    "Point_Accuracy_Pct": 99.7093,
+    "Direction_Correct": null,
+    "Naive_Close": 3960.0
+  },
+  {
+    "Date": "2026-12-09",
+    "Actual_Close": 3930.0,
+    "Predicted_Close": 3970.97,
+    "Error_Rp": 40.97,
+    "Error_Pct": 1.0425,
+    "Point_Accuracy_Pct": 98.9575,
+    "Direction_Correct": false,
+    "Naive_Close": 3960.0
+  },
+  {
+    "Date": "2026-12-10",
+    "Actual_Close": 3900.0,
+    "Predicted_Close": 3943.59,
+    "Error_Rp": 43.59,
+    "Error_Pct": 1.1176,
+    "Point_Accuracy_Pct": 98.8824,
+    "Direction_Correct": false,
+    "Naive_Close": 3930.0
+  },
+  {
+    "Date": "2026-12-11",
+    "Actual_Close": 3780.0,
+    "Predicted_Close": 3913.62,
+    "Error_Rp": 133.62,
+    "Error_Pct": 3.5349,
+    "Point_Accuracy_Pct": 96.4651,
+    "Direction_Correct": false,
+    "Naive_Close": 3900.0
+  },
+  {
+    "Date": "2026-12-14",
+    "Actual_Close": 3790.0,
+    "Predicted_Close": 3801.09,
+    "Error_Rp": 11.09,
+    "Error_Pct": 0.2927,
+    "Point_Accuracy_Pct": 99.7073,
+    "Direction_Correct": true,
+    "Naive_Close": 3780.0
+  },
+  {
+    "Date": "2026-12-15",
+    "Actual_Close": 3840.0,
+    "Predicted_Close": 3813.86,
+    "Error_Rp": -26.14,
+    "Error_Pct": -0.6807,
+    "Point_Accuracy_Pct": 99.3193,
+    "Direction_Correct": true,
+    "Naive_Close": 3790.0
+  },
+  {
+    "Date": "2026-12-16",
+    "Actual_Close": 3800.0,
+    "Predicted_Close": 3857.18,
+    "Error_Rp": 57.18,
+    "Error_Pct": 1.5048,
+    "Point_Accuracy_Pct": 98.4952,
+    "Direction_Correct": false,
+    "Naive_Close": 3840.0
+  },
+  {
+    "Date": "2026-12-17",
+    "Actual_Close": 3760.0,
+    "Predicted_Close": 3819.81,
+    "Error_Rp": 59.81,
+    "Error_Pct": 1.5907,
+    "Point_Accuracy_Pct": 98.4093,
+    "Direction_Correct": false,
+    "Naive_Close": 3800.0
+  },
+  {
+    "Date": "2026-12-18",
+    "Actual_Close": 3890.0,
+    "Predicted_Close": 3780.87,
+    "Error_Rp": -109.13,
+    "Error_Pct": -2.8055,
+    "Point_Accuracy_Pct": 97.1945,
+    "Direction_Correct": true,
+    "Naive_Close": 3760.0
+  },
+  {
+    "Date": "2026-12-21",
+    "Actual_Close": 3950.0,
+    "Predicted_Close": 3891.89,
+    "Error_Rp": -58.11,
+    "Error_Pct": -1.471,
+    "Point_Accuracy_Pct": 98.529,
+    "Direction_Correct": true,
+    "Naive_Close": 3890.0
+  },
+  {
+    "Date": "2026-12-22",
+    "Actual_Close": 3960.0,
+    "Predicted_Close": 3943.8,
+    "Error_Rp": -16.2,
+    "Error_Pct": -0.409,
+    "Point_Accuracy_Pct": 99.591,
+    "Direction_Correct": false,
+    "Naive_Close": 3950.0
+  },
+  {
+    "Date": "2026-12-23",
+    "Actual_Close": 3950.0,
+    "Predicted_Close": 3951.58,
+    "Error_Rp": 1.58,
+    "Error_Pct": 0.0401,
+    "Point_Accuracy_Pct": 99.9599,
+    "Direction_Correct": true,
+    "Naive_Close": 3960.0
+  },
+  {
+    "Date": "2026-12-28",
+    "Actual_Close": 3970.0,
+    "Predicted_Close": 3942.44,
+    "Error_Rp": -27.56,
+    "Error_Pct": -0.6943,
+    "Point_Accuracy_Pct": 99.3057,
+    "Direction_Correct": false,
+    "Naive_Close": 3950.0
+  }
+]

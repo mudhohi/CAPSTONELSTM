@@ -21,9 +21,9 @@
             selected: 'BBCA',
             banks: [
                 { ticker: 'BBCA', w: 42 },
-                { ticker: 'BBRI', w: 42 },
-                { ticker: 'BMRI', w: 42 },
-                { ticker: 'BBNI', w: 126 },
+                { ticker: 'BBRI', w: 126 },
+                { ticker: 'BMRI', w: 63 },
+                { ticker: 'BBNI', w: 63 },
             ],
             get w() { return this.banks.find(b => b.ticker === this.selected)?.w ?? 42; }
          }"
@@ -88,7 +88,7 @@
                 <h3 class="font-display text-xl font-extrabold">Lookback terbaik per emiten</h3>
                 <p class="mt-3 leading-relaxed text-slate-600">
                     Setiap saham langsung menggunakan satu lookback window terbaik hasil eksperimen
-                    (42 hari untuk BBCA, BBRI, BMRI; 126 hari untuk BBNI) agar hasil prediksi tetap optimal.
+                    (42 hari untuk BBCA; 126 hari untuk BBRI; 63 hari untuk BMRI dan BBNI) agar hasil prediksi tetap optimal.
                 </p>
             </x-card>
         </div>
@@ -148,7 +148,7 @@
             <x-card class="!border-white/15 !bg-white/5 hover:!border-growth">
                 <h3 class="font-display text-xl font-extrabold">Proyeksi &amp; analisa teknikal</h3>
                 <p class="mt-3 leading-relaxed text-slate-300">
-                    Tersedia proyeksi rekursif 1–20 hari bursa ke depan serta grafik analisa teknikal
+                    Tersedia proyeksi rekursif 1–30 hari bursa ke depan serta grafik analisa teknikal
                     (candlestick, volume, SMA, Support &amp; Resistance, dan MACD).
                 </p>
             </x-card>

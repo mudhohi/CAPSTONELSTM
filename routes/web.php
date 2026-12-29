@@ -82,6 +82,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('datasets', [DatasetController::class, 'index'])->name('datasets.index');
         Route::post('datasets', [DatasetController::class, 'store'])->name('datasets.store');           // unggah CSV (cadangan)
         Route::post('datasets/fetch', [DatasetController::class, 'fetch'])->name('datasets.fetch');     // tarik dari Yahoo Finance
+        Route::post('datasets/refresh-all', [DatasetController::class, 'refreshAll'])->name('datasets.refresh-all');
         Route::post('datasets/{stock}/refresh', [DatasetController::class, 'refresh'])->name('datasets.refresh');
         Route::delete('datasets/{stock}', [DatasetController::class, 'destroy'])->name('datasets.destroy');
     });

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\PreTrainedModel;
 use App\Models\Prediction;
 use App\Models\Stock;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -24,6 +25,9 @@ use Throwable;
  */
 class PredictionService
 {
+    /** Horizon proyeksi terjauh (hari bursa); harus sama dengan batas `horizon` di ml_services/main.py. */
+    public const MAX_HORIZON = 30;
+
     /** Memo per-request agar kegagalan/null tidak memicu panggilan HTTP ganda dalam 1 siklus Livewire. */
     private static array $forecastMemo = [];
 
@@ -63,7 +67,7 @@ class PredictionService
         ];
     }
 
-    /** Prediksi 1..20 hari bursa ke depan; null jika layanan Python tidak aktif. */
+    /** Prediksi 1..MAX_HORIZON hari bursa ke depan; null jika layanan Python tidak aktif. */
     public function nextDay(Stock $stock, int $lookback, int $horizon = 1): ?array
     {
         $key = "lstm:forecast:{$stock->ticker}:{$lookback}:{$horizon}";
@@ -127,7 +131,7 @@ class PredictionService
     public function forgetForecasts(Stock $stock): void
     {
         foreach (\App\Models\PreTrainedModel::LOOKBACKS as $lb) {
-            foreach (range(1, 20) as $h) {
+            foreach (range(1, self::MAX_HORIZON) as $h) {
                 $key = "lstm:forecast:{$stock->ticker}:{$lb}:{$h}";
                 unset(self::$forecastMemo[$key]);
                 Cache::forget($key);
@@ -193,28 +197,7 @@ class PredictionService
                 return 0;
             }
 
-            $now = now();
-            $records = [];
-            foreach ($rows as $row) {
-                $actual = (float) $row['actual_price'];
-                $predicted = (float) $row['predicted_price'];
-                $absError = abs($actual - $predicted);
-                $pctError = $actual > 0 ? ($absError / $actual) * 100 : null;
-
-                $records[] = [
-                    'pre_trained_model_id' => $model->id,
-                    'stock_id'             => $model->stock_id,
-                    'date'                 => $row['date'],
-                    'phase'                => 'holdout',
-                    'fold'                 => null,
-                    'actual_price'         => round($actual, 2),
-                    'predicted_price'      => round($predicted, 2),
-                    'abs_error'            => round($absError, 4),
-                    'pct_error'            => $pctError !== null ? round($pctError, 4) : null,
-                    'created_at'           => $now,
-                    'updated_at'           => $now,
-                ];
-            }
+            $records = $this->predictionRecords($model, $rows, 'holdout');
 
             DB::transaction(function () use ($model, $records) {
                 $model->predictions()->delete();
@@ -240,5 +223,114 @@ class PredictionService
         } catch (Throwable) {
             return 0;
         }
+    }
+
+    /**
+     * Nilai prediksi untuk hari-hari SETELAH periode evaluasi Colab, tiap kali data harga bertambah.
+     * Baris holdout tidak disentuh; baris fase 'forecast' dihitung ulang seluruhnya (ikut terkoreksi bila harga direvisi).
+     *
+     * @return int|null jumlah hari yang dinilai, atau null bila layanan Python gagal (data lama dibiarkan).
+     */
+    public function syncNewPredictions(PreTrainedModel $model): ?int
+    {
+        $model->loadMissing('stock');
+
+        $since = $model->predictions()->whereIn('phase', ['validation', 'holdout'])->max('date');
+        if (! $since) {
+            return 0;   // model belum punya hasil evaluasi: tidak ada titik lanjut
+        }
+        $since = substr((string) $since, 0, 10);
+
+        try {
+            $response = Http::baseUrl(config('services.lstm.url'))
+                ->connectTimeout(3)->timeout(60)->acceptJson()
+                ->get('/evaluate', [
+                    'ticker'   => $model->stock->ticker,
+                    'lookback' => $model->lookback_window,
+                    'since'    => $since,
+                ]);
+        } catch (Throwable) {
+            return null;
+        }
+
+        $rows = $response->successful() ? $response->json('predictions') : null;
+        if (! is_array($rows)) {
+            return null;
+        }
+
+        $rows = array_filter($rows, fn ($r) => $r['date'] > $since);
+        $records = $this->predictionRecords($model, $rows, 'forecast');
+
+        DB::transaction(function () use ($model, $records) {
+            $model->predictions()->where('phase', 'forecast')->delete();
+            foreach (array_chunk($records, 200) as $chunk) {
+                Prediction::insert($chunk);
+            }
+        });
+
+        return count($records);
+    }
+
+    /**
+     * Baris tabel "Evaluasi prediksi", terbaru lebih dulu. Harga aktual dan rumus akurasinya sama dengan
+     * tooltip grafik: akurasi = 100 - |aktual - prediksi| / aktual x 100.
+     *
+     * @return Collection<int, array{date:string, predicted:float, actual:float, diff:float, accuracy:float}>
+     */
+    public function evaluation(Stock $stock, int $lookback): Collection
+    {
+        $model = $stock->models()->where('lookback_window', $lookback)->first();
+        if (! $model) {
+            return collect();
+        }
+
+        $close = $stock->prices()->get(['date', 'close'])
+            ->mapWithKeys(fn ($p) => [$p->date->format('Y-m-d') => (float) $p->close]);
+
+        return $model->predictions()->orderByDesc('date')->get(['date', 'actual_price', 'predicted_price'])
+            ->map(function ($row) use ($close) {
+                $date = $row->date->format('Y-m-d');
+                $actual = $close[$date] ?? (float) $row->actual_price;
+                if ($actual <= 0) {
+                    return null;
+                }
+                $predicted = (float) $row->predicted_price;
+                $diff = abs($actual - $predicted);
+
+                return [
+                    'date'      => $date,
+                    'predicted' => $predicted,
+                    'actual'    => $actual,
+                    'diff'      => $diff,
+                    'accuracy'  => max(0, 100 - $diff / $actual * 100),
+                ];
+            })
+            ->filter()->values();
+    }
+
+    /** Baris respons /evaluate -> baris tabel predictions. */
+    private function predictionRecords(PreTrainedModel $model, array $rows, string $phase): array
+    {
+        $now = now();
+
+        return array_values(array_map(function (array $row) use ($model, $phase, $now) {
+            $actual = (float) $row['actual_price'];
+            $predicted = (float) $row['predicted_price'];
+            $absError = abs($actual - $predicted);
+
+            return [
+                'pre_trained_model_id' => $model->id,
+                'stock_id'             => $model->stock_id,
+                'date'                 => $row['date'],
+                'phase'                => $phase,
+                'fold'                 => null,
+                'actual_price'         => round($actual, 2),
+                'predicted_price'      => round($predicted, 2),
+                'abs_error'            => round($absError, 4),
+                'pct_error'            => $actual > 0 ? round($absError / $actual * 100, 4) : null,
+                'created_at'           => $now,
+                'updated_at'           => $now,
+            ];
+        }, $rows));
     }
 }

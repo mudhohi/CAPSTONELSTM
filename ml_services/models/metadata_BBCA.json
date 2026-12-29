@@ -7,7 +7,7 @@
     62
   ],
   "epochs_per_seed": [
-    13,
+    15,
     13,
     13
   ],
@@ -31,13 +31,13 @@
   "architecture": "Bidirectional(LSTM 64, return_sequences) -> Dropout 0.2 -> LSTM 32 -> Dense 16 relu -> Dense 1",
   "loss": "huber",
   "optimizer": "Adam(lr=0.001)",
-  "training_start": "2021-12-07",
-  "training_end": "2025-11-05",
-  "scaler_fit_end": "2025-04-15",
-  "n_fit_samples": 762,
-  "n_inner_validation_samples": 135,
-  "holdout_start": "2025-11-06",
-  "holdout_end": "2026-11-06",
+  "training_start": "2022-01-27",
+  "training_end": "2025-12-23",
+  "scaler_fit_end": "2025-06-13",
+  "n_fit_samples": 761,
+  "n_inner_validation_samples": 134,
+  "holdout_start": "2025-12-24",
+  "holdout_end": "2026-12-28",
   "holdout_days": 240,
   "model_file": "model_BBCA.keras",
   "scaler_file": "scaler_BBCA.pkl"

@@ -85,9 +85,9 @@ Dokumen ini disusun berdasarkan inspeksi langsung terhadap struktur folder dan k
 ### FR-03: Dashboard Prediksi Saham (`/dashboard/{ticker?}`)
 - **Pemuatan 2 Tahap (Asinkron):**
   1. **Tahap 1 (`wire:init="init"`):** Menampilkan skeleton awal (`$ready = false`), lalu memuat data historis & hasil evaluasi model dari SQLite (`PredictionService::series()`, `PredictionService::technical()`), mengirim event `prediction-loaded` & `technical-loaded`, dan menggambar grafik ApexCharts (`draw()` & `chart.render()`).
-  2. **Tahap 2 (`$wire.loadForecast()`):** Setelah grafik historis selesai digambar, browser memanggil `loadForecast()` untuk mengambil proyeksi **20 hari bursa ke depan** (`MAX_HORIZON = 20`) dari `PredictionService::nextDay()`. Jika cache kosong, sistem memanggil FastAPI `GET /predict?ticker=...&lookback=...&horizon=20` dan menyimpannya ke cache selama **10 menit**. Hasil dikirim lewat event `forecast-updated` dan ditambahkan ke grafik via `chart.updateSeries(..., false)`.
+  2. **Tahap 2 (`$wire.loadForecast()`):** Setelah grafik historis selesai digambar, browser memanggil `loadForecast()` untuk mengambil proyeksi **30 hari bursa ke depan** (`MAX_HORIZON = 30`) dari `PredictionService::nextDay()`. Jika cache kosong, sistem memanggil FastAPI `GET /predict?ticker=...&lookback=...&horizon=30` dan menyimpannya ke cache selama **10 menit**. Hasil dikirim lewat event `forecast-updated` dan ditambahkan ke grafik via `chart.updateSeries(..., false)`.
 - **Pemilihan Emiten:** Pengguna dapat memilih salah satu dari 4 emiten bank melalui dropdown pencarian (Alpine.js) atau kartu emiten (`$wire.selectStock(ticker)`).
-- **Slider Horizon Prediksi:** Pengguna dapat menggeser horizon `1–20` hari bursa (`wire:model.live.debounce.250ms="horizon"`). Sistem membaca cache proyeksi 20 hari, memotong array (`array_slice`) sesuai nilai horizon, menghitung selisih (`delta`) dan persentase (`pct`) terhadap penutupan aktual terakhir, lalu memperbarui grafik tanpa memanggil ulang API Python.
+- **Slider Horizon Prediksi:** Pengguna dapat menggeser horizon `1–30` hari bursa lewat slider di atas grafik (`wire:model.live.debounce.250ms="horizon"`). Sistem membaca cache proyeksi 30 hari, memotong array (`array_slice`) sesuai nilai horizon, menghitung selisih (`delta`) dan persentase (`pct`) terhadap penutupan aktual terakhir, lalu memperbarui grafik tanpa memanggil ulang API Python.
 - **Analisa Teknikal:** Menampilkan grafik OHLCV/Close (dengan fallback `close_only` jika OHLCV belum tersedia), filter rentang waktu (`3M`, `6M`, `1Y`, `All`), indikator `SMA` (`7`, `14`, `20`, `50`), dan overlay `Support & Resistance` (`showSnr`).
 
 ### FR-04: Ekspor Laporan (`/export/{ticker}/{lookback}/{format}`)
@@ -128,7 +128,7 @@ Dokumen ini disusun berdasarkan inspeksi langsung terhadap struktur folder dan k
 | Antarmuka | Protokol / Endpoint | Keterangan |
 | :--- | :--- | :--- |
 | **FastAPI Health** | `GET /health` | Pengecekan status kesiapan layanan ML |
-| **FastAPI Predict** | `GET /predict?ticker={t}&lookback={lb}&horizon={h}` | Inferensi rekursif 1–20 hari bursa ke depan |
+| **FastAPI Predict** | `GET /predict?ticker={t}&lookback={lb}&horizon={h}` | Inferensi rekursif 1–30 hari bursa ke depan |
 | **FastAPI Evaluate** | `GET /evaluate` | Sinkronisasi prediksi & metrik evaluasi holdout |
 | **FastAPI Fetch OHLCV** | `GET /fetch-ohlcv?symbol={s}.JK&start=...&end=...` | Pengambilan data historis dari Yahoo Finance |
 
@@ -138,7 +138,7 @@ Dokumen ini disusun berdasarkan inspeksi langsung terhadap struktur folder dan k
 
 1. **Kinerja & Responsivitas:**
    - Pemuatan dashboard dipisah 2 tahap agar UI grafik historis tampil cepat tanpa menunggu respons API Python.
-   - Cache proyeksi 20 hari selama 10 menit + *in-request memoization* (`$forecastMemo`) mencegah panggilan HTTP berulang ke FastAPI; pergeseran slider horizon (`1–20`) diproses dari cache dengan debounce 250 ms.
+   - Cache proyeksi 30 hari selama 10 menit + *in-request memoization* (`$forecastMemo`) mencegah panggilan HTTP berulang ke FastAPI; pergeseran slider horizon (`1–30`) diproses dari cache dengan debounce 250 ms.
    - Ekspor CSV menggunakan `cursor()` untuk efisiensi memori.
 2. **Keandalan & *Graceful Degradation*:**
    - Jika FastAPI tidak aktif atau gagal merespons (connect timeout 3 detik, timeout 35 detik), `PredictionService::nextDay()` mengaktifkan *circuit breaker* cache `:down` selama 15 detik dan mengembalikan `null` sehingga dashboard historis dan analisa teknikal tetap berjalan normal.
